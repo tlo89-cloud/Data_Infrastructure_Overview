@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Infrastructure: An Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--s1:#080808;--s2:#101010;--s3:#181818;
+  --b1:#1c1c1c;--b2:#2a2a2a;--b3:#383838;
+  --t1:#f0f0f0;--t2:#888;--t3:#444;--t4:#2a2a2a;
+  --accent:#4f8eff;--acc2:#7b6cff;
+  --pub:#60a5fa;--pe:#a78bfa;--vc:#34d399;--bt:#f97316;
+  --l1:#3b82f6;--l2:#6366f1;--l3:#8b5cf6;--l4:#a855f7;--l5:#7c3aed;
+  --ma:#f97316;--raise:#22d3ee;--ipo:#a78bfa;--reg:#fb7185;--prod:#4ade80;
+  --mono:'DM Mono',monospace;--body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--t1);font-family:var(--body);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(0,0,0,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between;padding:0 32px;}
+.nav-brand{display:flex;flex-direction:column;line-height:1.1;}
+.nav-title{font-size:13px;font-weight:500;color:#fff;letter-spacing:-0.01em;}
+.nav-sub{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;}
+.nav-r{display:flex;align-items:center;gap:20px;}
+.nl{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);cursor:pointer;transition:color .15s;background:none;border:none;text-decoration:none;}
+.nl:hover{color:var(--t2);}
+.nb{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);border:1px solid var(--b2);padding:4px 10px;cursor:pointer;background:transparent;transition:all .15s;border-radius:3px;}
+.nb:hover{color:var(--t2);border-color:var(--t3);}
+.al{font-family:var(--mono);font-size:9px;color:var(--t3);text-decoration:none;letter-spacing:0.05em;transition:color .15s;}
+.al:hover{color:var(--t2);}
+
+/* ── PAGES ── */
+.pg{display:none;min-height:100vh;padding-top:52px;}
+.pg.on{display:block;}
+#home.on{display:flex;flex-direction:column;}
+
+/* ── BACK ── */
+.bk{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);background:none;border:none;cursor:pointer;padding:0;transition:color .15s;margin-bottom:28px;}
+.bk:hover{color:var(--t2);}
+.bk::before{content:'←';font-size:13px;margin-right:2px;}
+
+/* ── HOME ── */
+.h-inner{max-width:1400px;width:100%;margin:0 auto;padding:80px 60px 60px;}
+.h-top{text-align:center;padding-bottom:60px;border-bottom:1px solid var(--b1);}
+.h-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--t3);margin-bottom:24px;}
+.h-t1{font-size:clamp(40px,5.5vw,72px);font-weight:300;letter-spacing:-0.035em;line-height:1.0;color:#fff;text-shadow:0 0 100px rgba(79,142,255,.18),0 0 200px rgba(123,108,255,.09),0 2px 4px rgba(0,0,0,.9);}
+.h-t2{font-size:clamp(40px,5.5vw,72px);font-weight:300;letter-spacing:-0.035em;line-height:1.0;background:linear-gradient(135deg,#7b9fff 0%,#a78bfa 45%,#6b8eff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:24px;filter:drop-shadow(0 0 50px rgba(79,142,255,.22));}
+.h-byline{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--t3);margin-bottom:18px;text-transform:uppercase;}
+.h-desc{font-size:15px;font-weight:300;color:var(--t2);max-width:600px;margin:0 auto 40px;line-height:1.75;}
+.h-stats{display:flex;justify-content:center;gap:56px;padding-top:32px;}
+.stat{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.sv{font-size:24px;font-weight:500;color:#fff;letter-spacing:-0.02em;}
+.sl{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--t3);text-transform:uppercase;}
+.src-cite{font-family:var(--mono);font-size:8px;color:var(--t4);letter-spacing:0.06em;text-transform:uppercase;margin-top:6px;}
+
+/* ── STACK ── */
+.h-body{max-width:1400px;width:100%;margin:0 auto;padding:0 60px 60px;display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start;}
+.stack-wrap{}
+.sec-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.16em;color:var(--t3);text-transform:uppercase;margin-bottom:18px;}
+.stack{display:flex;flex-direction:column;gap:2px;}
+.sl-row{display:flex;align-items:stretch;cursor:pointer;transition:all .18s;}
+.sl-row:hover .lc{background:var(--s2);border-color:var(--b2);}
+.sl-row:hover .la{opacity:1;transform:translateX(3px);}
+.sl-row:hover .lb{opacity:1;}
+.lnum{font-family:var(--mono);font-size:10px;color:var(--t3);width:32px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;flex-shrink:0;}
+.lb{width:3px;flex-shrink:0;opacity:.4;transition:opacity .18s;border-radius:2px;}
+.lc{flex:1;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;margin-left:12px;border:1px solid var(--b1);background:var(--s1);transition:all .18s;min-height:70px;}
+.ll{flex:1;}
+.ln{font-size:13px;font-weight:500;margin-bottom:3px;}
+.ld{font-size:11px;color:var(--t3);line-height:1.4;}
+.logos-row{display:flex;gap:5px;align-items:center;margin-right:14px;flex-wrap:wrap;max-width:340px;justify-content:flex-end;}
+.la{font-size:14px;color:var(--t3);opacity:0;transition:all .18s;flex-shrink:0;}
+.fl{width:3px;height:8px;margin-left:32px;opacity:.18;}
+
+/* LOGO CHIPS */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border:1px solid var(--b2);background:var(--s2);border-radius:4px;cursor:pointer;transition:all .12s;}
+.chip:hover{background:var(--s3);transform:translateY(-1px);}
+.clw{width:18px;height:18px;border-radius:3px;background:var(--s3);flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.clogo{width:18px;height:18px;object-fit:contain;border-radius:3px;position:absolute;top:0;left:0;}
+.cinit{font-family:var(--mono);font-size:7px;font-weight:500;color:var(--t3);text-transform:uppercase;z-index:0;letter-spacing:0;}
+.cname{font-family:var(--mono);font-size:10px;color:var(--t2);letter-spacing:0.02em;white-space:nowrap;}
+.cdot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+
+/* RIGHT PANEL */
+.h-right{}
+.chip-card{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border:1px solid var(--b1);background:var(--s1);cursor:pointer;transition:all .18s;margin-bottom:2px;}
+.chip-card:hover{background:var(--s2);border-color:var(--b2);}
+.cct{font-size:13px;font-weight:500;margin-bottom:5px;}
+.ccd{font-size:12px;color:var(--t3);line-height:1.45;}
+.cccta{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap;}
+
+/* Sources footer */
+.sources-bar{padding:20px 60px;border-top:1px solid var(--b1);max-width:1400px;margin:0 auto;width:100%;}
+.sources-text{font-family:var(--mono);font-size:9px;color:var(--t4);letter-spacing:0.06em;line-height:1.6;}
+
+/* ── LAYER DETAIL ── */
+.ld-inner{max-width:1400px;margin:0 auto;padding:60px 60px 80px;display:grid;grid-template-columns:1fr 320px;gap:60px;align-items:start;}
+.ld-main{}
+.ld-side{position:sticky;top:72px;}
+.ley{font-family:var(--mono);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.eyd{width:6px;height:6px;border-radius:50%;}
+.lti{font-size:28px;font-weight:500;letter-spacing:-0.02em;margin-bottom:10px;}
+.lth{font-size:14px;line-height:1.75;color:var(--t2);margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--b1);}
+.lsl{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:40px;}
+.sc{background:var(--s1);border:1px solid var(--b1);padding:18px;transition:border-color .18s;}
+.sc:hover{border-color:var(--b2);}
+.sn{font-size:13px;font-weight:500;margin-bottom:5px;}
+.sd{font-size:11px;color:var(--t3);line-height:1.5;margin-bottom:12px;}
+.scos{display:flex;flex-wrap:wrap;gap:5px;}
+.trlist{display:flex;flex-direction:column;gap:6px;margin-bottom:40px;}
+.trit{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--b1);background:var(--s1);}
+.trdot{width:5px;height:5px;border-radius:50%;margin-top:9px;flex-shrink:0;}
+.trtxt{font-size:13px;color:var(--t2);line-height:1.6;}
+.trtxt strong{color:var(--t1);font-weight:500;}
+.l-acts{display:flex;gap:8px;}
+.ab{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 18px;border:1px solid var(--b2);background:transparent;color:var(--accent);cursor:pointer;transition:all .15s;}
+.ab:hover{background:rgba(79,142,255,.08);border-color:var(--accent);}
+.ab.sec{color:var(--t3);border-color:var(--b1);}
+.ab.sec:hover{color:var(--t2);border-color:var(--b2);background:var(--s2);}
+/* Side stats */
+.side-stats{border:1px solid var(--b1);background:var(--s1);padding:20px;margin-bottom:12px;}
+.ss-title{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;}
+.ss-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b1);}
+.ss-row:last-child{border-bottom:none;}
+.ss-k{font-size:12px;color:var(--t2);}
+.ss-v{font-family:var(--mono);font-size:11px;color:var(--t1);}
+.recent-deals{border:1px solid var(--b1);background:var(--s1);padding:20px;}
+.rd-item{padding:10px 0;border-bottom:1px solid var(--b1);}
+.rd-item:last-child{border-bottom:none;}
+.rd-co{font-family:var(--mono);font-size:10px;font-weight:500;margin-bottom:2px;}
+.rd-t{font-size:11px;color:var(--t3);line-height:1.4;}
+.rd-meta{display:flex;gap:8px;margin-top:4px;}
+.rdm{font-family:var(--mono);font-size:9px;padding:1px 5px;border-radius:2px;}
+
+/* ── COMPANY MAP ── */
+.cm-wrap{width:100%;}
+.cm-hdr{padding:40px 60px 20px;border-bottom:1px solid var(--b1);display:flex;align-items:flex-end;justify-content:space-between;max-width:1400px;margin:0 auto;width:100%;}
+.cm-title{font-size:22px;font-weight:500;letter-spacing:-0.01em;}
+.vt{display:flex;border:1px solid var(--b1);overflow:hidden;}
+.vb{font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;padding:7px 14px;background:transparent;color:var(--t3);border:none;cursor:pointer;transition:all .15s;}
+.vb.on{background:rgba(79,142,255,.1);color:var(--accent);}
+.fr{padding:12px 60px;display:flex;gap:6px;border-bottom:1px solid var(--b1);align-items:center;flex-wrap:wrap;max-width:1400px;margin:0 auto;width:100%;}
+.fl-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);margin-right:4px;}
+.fc{font-family:var(--mono);font-size:9px;letter-spacing:0.06em;padding:4px 10px;border:1px solid var(--b1);color:var(--t3);cursor:pointer;transition:all .15s;background:transparent;text-transform:uppercase;border-radius:3px;}
+.fc:hover,.fc.on{border-color:var(--b2);color:var(--t2);background:var(--s2);}
+.dleg{display:flex;gap:14px;margin-left:auto;align-items:center;}
+.di{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.04em;}
+.ds{width:6px;height:6px;border-radius:50%;}
+.cgw{overflow-x:auto;padding-bottom:40px;}
+.cg{min-width:1100px;}
+.gch{display:grid;grid-template-columns:200px 1fr 1fr 1fr 1fr;border-bottom:1px solid var(--b1);background:var(--s1);position:sticky;top:52px;z-index:80;padding:0 60px;}
+.gchs{border-right:1px solid var(--b1);}
+.gchc{padding:8px 14px;font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;text-align:center;border-right:1px solid var(--b1);}
+.gchc:last-child{border-right:none;}
+.gchc.vc{color:var(--vc);}
+.gchc.pe{color:var(--pe);}
+.gchc.pub{color:var(--pub);}
+.gchc.bt{color:var(--bt);}
+.gss{display:grid;grid-template-columns:200px 1fr 1fr 1fr 1fr;border-bottom:1px solid var(--b1);min-width:1100px;padding:0 60px;}
+.gshc{border-right:1px solid var(--b1);padding:14px 14px;display:flex;flex-direction:column;gap:4px;}
+.gsn{font-size:12px;font-weight:500;color:var(--t2);line-height:1.3;}
+.gsc{font-family:var(--mono);font-size:9px;color:var(--t3);}
+.gcol{padding:10px 10px;border-right:1px solid var(--b1);display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;}
+.gcol:last-child{border-right:none;}
+
+/* COMPANY DETAIL PANEL */
+.co-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;opacity:0;pointer-events:none;transition:opacity .2s;}
+.co-overlay.on{opacity:1;pointer-events:all;}
+.co-panel{position:fixed;right:-500px;top:52px;bottom:0;width:460px;background:#0a0a0a;border-left:1px solid var(--b2);z-index:500;overflow-y:auto;transition:right .28s cubic-bezier(.4,0,.2,1);padding:28px;}
+.co-panel.on{right:0;}
+.cop-close{position:absolute;top:16px;right:20px;background:none;border:none;color:var(--t3);font-size:18px;cursor:pointer;transition:color .15s;line-height:1;}
+.cop-close:hover{color:var(--t2);}
+.cop-logo-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.cop-logo-big{width:40px;height:40px;border-radius:6px;background:var(--s2);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;flex-shrink:0;}
+.cop-logo-big img{width:40px;height:40px;object-fit:contain;border-radius:6px;position:absolute;top:0;left:0;}
+.cop-logo-init{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--t3);text-transform:uppercase;}
+.cop-name{font-size:20px;font-weight:500;letter-spacing:-0.01em;}
+.cop-raise{font-family:var(--mono);font-size:11px;color:var(--t3);}
+.cop-metas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.cop-meta{font-family:var(--mono);font-size:9px;letter-spacing:0.06em;padding:3px 8px;border-radius:3px;background:var(--s2);border:1px solid var(--b1);color:var(--t3);}
+.cop-meta.pub{color:var(--pub);border-color:rgba(96,165,250,.3);}
+.cop-meta.pe{color:var(--pe);border-color:rgba(167,139,250,.3);}
+.cop-meta.vc{color:var(--vc);border-color:rgba(52,211,153,.3);}
+.cop-meta.bt{color:var(--bt);border-color:rgba(249,115,22,.3);}
+.cop-subseg{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.08em;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--b1);}
+.cop-seclbl{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);margin-bottom:6px;margin-top:16px;}
+.cop-body{font-size:13px;color:var(--t2);line-height:1.65;}
+.cop-team{font-size:12px;color:var(--t3);line-height:1.6;}
+.cop-backers{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.cop-backer{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--b1);color:var(--t3);border-radius:3px;}
+.cop-notes{font-size:12px;color:var(--t3);line-height:1.6;font-style:italic;margin-top:8px;}
+
+/* TIMELINE */
+.tv{display:none;padding:32px 60px;overflow-x:auto;}
+.tv.on{display:block;}
+.tw{position:relative;min-width:1200px;}
+.ty-row{display:flex;border-bottom:1px solid var(--b1);margin-left:200px;}
+.ty{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.08em;flex:1;padding:8px 0;text-align:center;}
+.trow{display:flex;border-bottom:1px solid rgba(255,255,255,.03);min-height:54px;align-items:center;}
+.trl{width:200px;flex-shrink:0;font-family:var(--mono);font-size:10px;color:var(--t3);padding:8px 14px 8px 0;border-right:1px solid var(--b1);letter-spacing:0.04em;}
+.tevs{flex:1;position:relative;height:54px;}
+.tev{position:absolute;top:50%;transform:translate(-50%,-50%);cursor:pointer;z-index:2;}
+.tdot{width:9px;height:99px;border-radius:50%;transition:transform .15s;}
+.tev:hover .tdot{transform:scale(1.7);}
+.ttt{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--b2);padding:8px 12px;white-space:nowrap;font-family:var(--mono);font-size:10px;color:var(--t1);pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;min-width:200px;}
+.tev:hover .ttt{opacity:1;}
+.ttco{font-size:11px;color:var(--t1);margin-bottom:2px;}
+.ttd{color:var(--t3);font-size:9px;}
+.ttb{color:var(--t2);font-size:9px;margin-top:3px;white-space:normal;max-width:240px;line-height:1.4;}
+
+/* ── CHIP PAGE ── */
+.chip-pg-inner{max-width:1400px;margin:0 auto;padding:60px 60px 80px;}
+.chip-intro{max-width:680px;margin-bottom:60px;}
+/* Timeline-style horizontal flow */
+.chip-flow{margin:0 0 48px;overflow-x:auto;}
+.chip-stages{display:flex;align-items:stretch;min-width:1100px;}
+.chip-stg{flex:1;border-right:1px solid var(--b1);cursor:pointer;transition:all .25s;position:relative;padding:0;}
+.chip-stg:last-child{border-right:none;}
+.chip-stg:hover .cs-inner,.chip-stg.sel .cs-inner{background:var(--s2);}
+.chip-stg.sel .cs-inner{border-bottom:2px solid var(--accent);}
+.chip-stg.sel .cs-num{color:var(--accent);}
+.cs-inner{padding:20px 18px 18px;background:var(--s1);height:100%;transition:background .2s;}
+.cs-num{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;transition:color .2s;}
+.cs-name{font-size:13px;font-weight:500;color:var(--t1);margin-bottom:4px;letter-spacing:-0.01em;}
+.cs-sub{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.04em;margin-bottom:14px;}
+.cs-logos{display:flex;flex-wrap:wrap;gap:4px;}
+.cs-logo-pill{display:flex;align-items:center;gap:4px;padding:2px 6px 2px 3px;background:var(--s3);border:1px solid var(--b1);border-radius:3px;}
+.cs-logo-img-wrap{width:14px;height:14px;border-radius:2px;background:var(--s2);flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.cs-logo-img-wrap img{width:14px;height:14px;object-fit:contain;position:absolute;top:0;left:0;}
+.cs-logo-txt{font-family:var(--mono);font-size:8px;color:var(--t3);}
+.cs-init-txt{font-family:var(--mono);font-size:7px;color:var(--t3);text-transform:uppercase;}
+
+.chip-detail{border:1px solid var(--b2);background:var(--s1);padding:32px;display:none;animation:fadeUp .25s ease;}
+.chip-detail.on{display:grid;grid-template-columns:1fr 340px;gap:40px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.cd-left{}
+.cd-title{font-size:20px;font-weight:500;margin-bottom:10px;letter-spacing:-0.01em;}
+.cd-body{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:20px;}
+.cd-right{}
+.cd-rlbl{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;}
+.cd-players{display:flex;flex-direction:column;gap:6px;}
+.cdp{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--b1);background:var(--s2);transition:border-color .15s;}
+.cdp:hover{border-color:var(--b2);}
+.pdot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.pnm{font-size:12px;font-weight:500;color:var(--t1);}
+.pdt{font-family:var(--mono);font-size:9px;color:var(--t3);margin-left:auto;}
+.cdp-logo-wrap{width:20px;height:20px;border-radius:3px;background:var(--s3);flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.cdp-logo-wrap img{width:20px;height:20px;object-fit:contain;position:absolute;top:0;left:0;}
+.cdp-init{font-family:var(--mono);font-size:8px;color:var(--t3);text-transform:uppercase;}
+
+/* ── SIGNALS PAGE ── */
+.sig-pg-inner{max-width:1400px;margin:0 auto;padding:60px 60px 80px;display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start;}
+.sig-nav-col{position:sticky;top:72px;}
+.sig-nav-title{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;}
+.sig-tab{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;cursor:pointer;border:1px solid transparent;transition:all .15s;margin-bottom:2px;}
+.sig-tab:hover{background:var(--s1);border-color:var(--b1);}
+.sig-tab.on{background:var(--s2);border-color:var(--b2);}
+.st-name{font-size:13px;color:var(--t1);}
+.st-cnt{font-family:var(--mono);font-size:9px;color:var(--t3);border:1px solid var(--b1);padding:2px 7px;border-radius:20px;}
+.sig-main-col{}
+.sig-section-hdr{margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--b1);}
+.ssh-title{font-size:22px;font-weight:500;letter-spacing:-0.01em;margin-bottom:8px;}
+.ssh-trend{font-size:13px;color:var(--t2);line-height:1.65;max-width:680px;}
+.sig-type-filters{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.sfi-wrap{}
+.sfi{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--b1);cursor:pointer;transition:all .15s;}
+.sfi:hover{background:rgba(255,255,255,.01);margin:0 -8px;padding:18px 8px;}
+.sfi-date{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.06em;width:66px;flex-shrink:0;padding-top:2px;}
+.sfi-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.sfi-co{font-family:var(--mono);font-size:10px;font-weight:500;margin-bottom:3px;letter-spacing:0.04em;}
+.sfi-title{font-size:13px;color:var(--t2);line-height:1.5;}
+.tpill{font-family:var(--mono);font-size:9px;letter-spacing:0.06em;padding:1px 6px;border-radius:2px;display:inline-block;margin-left:6px;}
+.tpill.ma{color:var(--ma);border:1px solid rgba(249,115,22,.25);}
+.tpill.raise{color:var(--raise);border:1px solid rgba(34,211,238,.25);}
+.tpill.ipo{color:var(--ipo);border:1px solid rgba(167,139,250,.25);}
+.tpill.reg{color:var(--reg);border:1px solid rgba(251,113,133,.25);}
+.tpill.prod{color:var(--prod);border:1px solid rgba(74,222,128,.25);}
+
+/* ── UTILITIES ── */
+.sep{height:1px;background:var(--b1);margin:0 60px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-title">Data Infrastructure</div>
+    <div class="nav-sub">Investment Research · 2026</div>
+  </div>
+  <div class="nav-r">
+    <a class="al" href="https://www.linkedin.com/in/trevor-lorenz/" target="_blank">@TrevorLorenz</a>
+    <button class="nl" onclick="showPg('sig-pg')">Signals</button>
+    <button class="nl" onclick="showPg('chip-pg')">Chip Lifecycle</button>
+    <button class="nb" onclick="showPg('home')">Home</button>
+  </div>
+</nav>
+
+<!-- ████ HOME ████ -->
+<div id="home" class="pg on">
+  <div class="h-inner">
+    <div class="h-top">
+      <div class="h-eyebrow">Investment Research · 2026</div>
+      <h1 class="h-t1">Data Infrastructure:</h1>
+      <h1 class="h-t2">An Overview</h1>
+      <div class="h-byline">By Trevor Lorenz</div>
+      <p class="h-desc">The foundation layer underneath every AI, analytics, and software application. AI is turning background plumbing into a strategic control layer — and hundreds of billions of dollars are being reallocated as a result.</p>
+      <div class="h-stats">
+        <div class="stat"><div class="sv">$307B</div><div class="sl">Market 2026</div><div class="src-cite">researchandmarkets.com</div></div>
+        <div class="stat"><div class="sv">21.4%</div><div class="sl">CAGR 2025–26</div><div class="src-cite">thebusinessresearchcompany.com</div></div>
+        <div class="stat"><div class="sv">$670B</div><div class="sl">Projected 2030</div><div class="src-cite">thebusinessresearchcompany.com</div></div>
+        <div class="stat"><div class="sv">$500B+</div><div class="sl">Data Center Infra 2026</div><div class="src-cite">iot-analytics.com</div></div>
+        <div class="stat"><div class="sv">5</div><div class="sl">Stack Layers</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h-body">
+    <div class="stack-wrap">
+      <div class="sec-lbl">The Value Chain — Click any layer to explore</div>
+      <div class="stack" id="stack-root"></div>
+    </div>
+    <div class="h-right">
+      <div class="sec-lbl">Supply Chain Deep-Dive</div>
+      <div class="chip-card" onclick="showPg('chip-pg')">
+        <div>
+          <div class="cct">AI Chip Lifecycle</div>
+          <div class="ccd">Semiconductor supply chain from raw materials to enterprise deployment. Click any stage for key players and strategic context.</div>
+        </div>
+        <div class="cccta">→</div>
+      </div>
+      <div class="chip-card" style="margin-top:8px;" onclick="showPg('sig-pg')">
+        <div>
+          <div class="cct">Signal Feed</div>
+          <div class="ccd">M&A, fundraises, IPOs, and regulatory developments. 25+ recent high-signal events tracked.</div>
+        </div>
+        <div class="cccta">→</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sources-bar">
+    <div class="sources-text">Market size data: thebusinessresearchcompany.com · researchandmarkets.com · iot-analytics.com · mordorintelligence.com · M&A data: pitchbook.com · pwc.com · bcg.com</div>
+  </div>
+</div>
+
+<!-- ████ LAYER DETAIL ████ -->
+<div id="ld-pg" class="pg">
+  <div class="ld-inner">
+    <div class="ld-main">
+      <button class="bk" onclick="showPg('home')">Back to map</button>
+      <div class="ley"><div class="eyd" id="ld-dot"></div><span id="ld-num"></span></div>
+      <h1 class="lti" id="ld-title"></h1>
+      <p class="lth" id="ld-thesis"></p>
+      <div class="lsl">Subverticals</div>
+      <div class="sg" id="ld-sg"></div>
+      <div class="lsl">Defining Trends</div>
+      <div class="trlist" id="ld-trends"></div>
+      <div class="l-acts">
+        <button class="ab" id="ld-cos-btn">View Companies →</button>
+        <button class="ab sec" id="ld-tl-btn">Signal Timeline →</button>
+      </div>
+    </div>
+    <div class="ld-side">
+      <div class="side-stats" id="ld-side-stats"></div>
+      <div class="recent-deals" id="ld-recent-deals"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ████ COMPANIES ████ -->
+<div id="co-pg" class="pg">
+  <div class="cm-wrap">
+    <div class="cm-hdr">
+      <div>
+        <button class="bk" onclick="backFromCo()" style="margin-bottom:8px;">Back</button>
+        <div class="cm-title" id="co-title">Company Map</div>
+      </div>
+      <div class="vt">
+        <button class="vb on" id="gv-btn" onclick="switchV('grid')">⊞ Grid</button>
+        <button class="vb" id="tv-btn" onclick="switchV('timeline')">⊶ Timeline</button>
+      </div>
+    </div>
+    <div class="fr">
+      <span class="fl-lbl">Layer:</span>
+      <button class="fc on" onclick="filterCo('all',this)">All</button>
+      <button class="fc" onclick="filterCo(1,this)">L1 Infrastructure</button>
+      <button class="fc" onclick="filterCo(2,this)">L2 Storage</button>
+      <button class="fc" onclick="filterCo(3,this)">L3 Analytics</button>
+      <button class="fc" onclick="filterCo(4,this)">L4 Applications</button>
+      <button class="fc" onclick="filterCo(5,this)">L5 Governance</button>
+      <div class="dleg">
+        <div class="di"><div class="ds" style="background:var(--pub)"></div>Public</div>
+        <div class="di"><div class="ds" style="background:var(--pe)"></div>PE / Private</div>
+        <div class="di"><div class="ds" style="background:var(--vc)"></div>Venture</div>
+        <div class="di"><div class="ds" style="background:var(--bt)"></div>Big Tech</div>
+      </div>
+    </div>
+    <div id="gv" class="cgw"><div class="cg" id="grid-root"></div></div>
+    <div id="tv-div" class="tv"><div class="tw" id="tl-root"></div></div>
+  </div>
+</div>
+
+<!-- ████ CHIP PAGE ████ -->
+<div id="chip-pg" class="pg">
+  <div class="chip-pg-inner">
+    <button class="bk" onclick="showPg('home')">Back to map</button>
+    <div class="chip-intro">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;">Supply Chain</div>
+      <h1 style="font-size:32px;font-weight:300;letter-spacing:-0.03em;margin-bottom:12px;color:#fff;">AI Chip Lifecycle</h1>
+      <p style="font-size:14px;color:var(--t2);line-height:1.7;">Six stages from raw material extraction to enterprise deployment. Each stage is controlled by a distinct set of players with different economic models. Click any stage to see who matters and why.</p>
+    </div>
+    <div class="sec-lbl">Click any stage to expand</div>
+    <div class="chip-flow">
+      <div class="chip-stages" id="chip-stages-root"></div>
+    </div>
+    <div class="chip-detail" id="chip-detail"></div>
+  </div>
+</div>
+
+<!-- ████ SIGNALS PAGE ████ -->
+<div id="sig-pg" class="pg">
+  <div class="sig-pg-inner">
+    <div class="sig-nav-col">
+      <button class="bk" onclick="showPg('home')" style="margin-bottom:24px;">Back to map</button>
+      <div class="sig-nav-title">Filter by Layer</div>
+      <div id="sig-tabs-root"></div>
+    </div>
+    <div class="sig-main-col">
+      <div class="sig-section-hdr" id="sig-hdr"></div>
+      <div class="sig-type-filters" id="sig-type-filters"></div>
+      <div id="sig-feed-root"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Company detail overlay -->
+<div class="co-overlay" id="co-overlay" onclick="closeCoPanel()"></div>
+<div class="co-panel" id="co-panel">
+  <button class="cop-close" onclick="closeCoPanel()">✕</button>
+  <div id="co-panel-content"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// LOGO SYSTEM — uses Google favicon + img.logo.dev fallback
+// Clearbit sunset Dec 1 2025
+// ══════════════════════════════════════
+const DOM = {
+  AWS:'amazon.com', Amazon:'amazon.com', 'Microsoft Azure':'microsoft.com', Azure:'microsoft.com',
+  Microsoft:'microsoft.com', 'Google Cloud':'google.com', Google:'google.com',
+  'Oracle Cloud':'oracle.com', Oracle:'oracle.com', 'Oracle DB':'oracle.com',
+  Alibaba:'alibaba.com', CoreWeave:'coreweave.com', 'Lambda Labs':'lambdalabs.com',
+  Crusoe:'crusoeenergy.com', 'Together AI':'together.ai', NVIDIA:'nvidia.com', AMD:'amd.com',
+  Intel:'intel.com', Qualcomm:'qualcomm.com', Fivetran:'fivetran.com', Airbyte:'airbyte.com',
+  Informatica:'informatica.com', Confluent:'confluent.io', 'Confluent (IBM)':'confluent.io',
+  'Confluent → IBM':'confluent.io', Redpanda:'redpanda.com', Hightouch:'hightouch.com',
+  Census:'getcensus.com', Snowflake:'snowflake.com', Databricks:'databricks.com',
+  MongoDB:'mongodb.com', Pinecone:'pinecone.io', Weaviate:'weaviate.io', Qdrant:'qdrant.tech',
+  Neo4j:'neo4j.com', InfluxData:'influxdata.com', ClickHouse:'clickhouse.com',
+  TimescaleDB:'timescale.com', 'dbt Labs':'getdbt.com', Collibra:'collibra.com',
+  Alation:'alation.com', 'Monte Carlo':'montecarlodata.com', Datadog:'datadoghq.com',
+  Wiz:'wiz.io', 'Wiz (Google)':'wiz.io', 'Wiz → Google':'wiz.io', OneTrust:'onetrust.com',
+  Astronomer:'astronomer.io', Prefect:'prefect.io', Dagster:'dagster.io',
+  OpenAI:'openai.com', Anthropic:'anthropic.com', LangChain:'langchain.com',
+  Glean:'glean.com', Cursor:'cursor.com', Harvey:'harvey.ai', 'Power BI':'microsoft.com',
+  Tableau:'tableau.com', Looker:'looker.com', ThoughtSpot:'thoughtspot.com',
+  Sigma:'sigmacomputing.com', 'Weights & Biases':'wandb.ai', 'Hugging Face':'huggingface.co',
+  CockroachDB:'cockroachlabs.com', Supabase:'supabase.com', Couchbase:'couchbase.com',
+  BigQuery:'cloud.google.com', Redshift:'amazon.com', Firebolt:'firebolt.io',
+  Atlan:'atlan.com', Bigeye:'bigeye.com', Immuta:'immuta.com', Privacera:'privacera.com',
+  BigID:'bigid.com', Acceldata:'acceldata.io', Groq:'groq.com', SageMaker:'aws.amazon.com',
+  'Vertex AI':'cloud.google.com', Coalesce:'coalesce.io', LlamaIndex:'llamaindex.ai',
+  'Hippocratic AI':'hippocraticai.com', Sierra:'sierra.ai', Teradata:'teradata.com',
+  Cisco:'cisco.com', Splunk:'splunk.com', IBM:'ibm.com', 'Palo Alto Networks':'paloaltonetworks.com',
+  TSMC:'tsmc.com', Samsung:'samsung.com', Foxconn:'foxconn.com', Supermicro:'supermicro.com',
+  'Dell Technologies':'dell.com', HPE:'hpe.com', 'ARM Holdings':'arm.com',
+  Apple:'apple.com', Meta:'meta.com', Salesforce:'salesforce.com', Nebius:'nebius.ai',
+  Equinix:'equinix.com', 'Digital Realty':'digitalrealty.com', 'Iron Mountain':'ironmountain.com',
+  Cloudera:'cloudera.com', Palantir:'palantir.com', Redis:'redis.io', 'Apache Kafka':'kafka.apache.org',
+  'Apache Spark':'spark.apache.org', Grafana:'grafana.com', Elastic:'elastic.co',
+  Dynatrace:'dynatrace.com', 'New Relic':'newrelic.com', PagerDuty:'pagerduty.com',
+  Amplitude:'amplitude.com', Mixpanel:'mixpanel.com', Segment:'segment.com',
+  Starburst:'starburst.io', Dremio:'dremio.com', Imply:'imply.io',
+  CyberArk:'cyberark.com', HashiCorp:'hashicorp.com', Vault:'hashicorp.com',
+  Terraform:'hashicorp.com', Kubernetes:'kubernetes.io', Docker:'docker.com',
+  Cloudflare:'cloudflare.com', Fastly:'fastly.com', Akamai:'akamai.com',
+  Vercel:'vercel.com', Netlify:'netlify.com', PlanetScale:'planetscale.com',
+  Neon:'neon.tech', Crunchy:'crunchydata.com', 'Crunchy Data':'crunchydata.com',
+  Materialize:'materialize.com', RisingWave:'risingwave.com', WarpStream:'warpstream.com',
+  'Apache Flink':'flink.apache.org', 'Apache Airflow':'airflow.apache.org',
+  Astronomer_:'astronomer.io', MLflow:'mlflow.org', ZenML:'zenml.io',
+  'Arize AI':'arize.com', Galileo:'rungalileo.io', Evidently:'evidentlyai.com',
+  Dataform:'dataform.co', SQLMesh:'sqlmesh.com', 'Cube.dev':'cube.dev',
+  Mode:'mode.com', Hex:'hex.tech', Observable:'observablehq.com', Metabase:'metabase.com',
+  Retool:'retool.com', 'Glean Search':'glean.com', Perplexity:'perplexity.ai',
+  Mistral:'mistral.ai', Cohere:'cohere.ai', xAI:'x.ai', 'Scale AI':'scale.com',
+  Anyscale:'anyscale.com', Modal:'modal.com', 'Replicate':'replicate.com',
+  BentoML:'bentoml.com', Seldon:'seldon.io', Tecton:'tecton.ai',
+  Feast:'feast.dev', Hopsworks:'hopsworks.ai', 'Vertex Feature Store':'cloud.google.com',
+  'SageMaker Feature Store':'aws.amazon.com', Chroma:'trychroma.com',
+  Milvus:'milvus.io', Zilliz:'zilliz.com', 'Redis (Vector)':'redis.io',
+  'Elasticsearch':'elastic.co', 'OpenSearch':'opensearch.org',
+  'Cloudflare Workers AI':'cloudflare.com', Genentech:'gene.com', Recursion:'recursion.com',
+  'Weights Biases':'wandb.ai', Sentry:'sentry.io', LaunchDarkly:'launchdarkly.com',
+  Optimizely:'optimizely.com', 'Posthog':'posthog.com', FullStory:'fullstory.com',
+};
+
+function logoUrl(name) {
+  const d = DOM[name];
+  if (!d) return null;
+  // Use Google favicon service as primary (works without API key)
+  return `https://www.google.com/s2/favicons?domain=${d}&sz=32`;
+}
+
+function mkChip(name, showName=true, size=18) {
+  const url = logoUrl(name);
+  const init = name.replace(/[^a-zA-Z0-9\s]/g,'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+  const imgHtml = url ? `<img style="width:${size}px;height:${size}px;object-fit:contain;border-radius:3px;position:absolute;top:0;left:0;" src="${url}" onerror="this.style.display='none'" alt="">` : '';
+  return `<div class="chip" onclick="openCoPanel('${name.replace(/'/g,"\\'")}')">
+    <div class="clw" style="width:${size}px;height:${size}px;">${imgHtml}<span class="cinit">${init}</span></div>
+    ${showName ? `<span class="cname">${name}</span>` : ''}
+  </div>`;
+}
+
+function mkSmallLogo(name) {
+  const url = logoUrl(name);
+  const init = name.replace(/[^a-zA-Z0-9\s]/g,'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+  const imgHtml = url ? `<img src="${url}" onerror="this.style.display='none'" alt="" style="width:14px;height:14px;object-fit:contain;position:absolute;top:0;left:0;">` : '';
+  return `<div class="cs-logo-pill">
+    <div class="cs-logo-img-wrap" style="width:14px;height:14px;">${imgHtml}<span class="cs-init-txt">${init}</span></div>
+    <span class="cs-logo-txt">${name}</span>
+  </div>`;
+}
+
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+const LC = {1:'#3b82f6',2:'#6366f1',3:'#8b5cf6',4:'#a855f7',5:'#7c3aed'};
+const TC = {public:'#60a5fa',pe:'#a78bfa',venture:'#34d399',bigtech:'#f97316'};
+const TLC = {ma:'#f97316',raise:'#22d3ee',ipo:'#a78bfa',reg:'#fb7185',prod:'#4ade80'};
+const TLL = {ma:'M&A',raise:'Raise',ipo:'IPO',reg:'Regulatory',prod:'Product'};
+
+const HOME_STACK = [
+  {id:5,num:'05',name:'Governance, Security & Observability',desc:'The control layer — trust, access, quality, and monitoring across the entire stack',cos:['Collibra','Wiz','Monte Carlo','Datadog','Astronomer','OneTrust','Immuta']},
+  {id:4,num:'04',name:'Application & Intelligence',desc:'Where the stack becomes a product — AI agents, embedded analytics, and AI-native applications',cos:['OpenAI','Anthropic','Glean','Cursor','LangChain','Harvey','LlamaIndex']},
+  {id:3,num:'03',name:'Processing & Analytics',desc:'Where data gets turned into answers — transformation, querying, ML platforms, and BI',cos:['Databricks','dbt Labs','Tableau','Datadog','Weights & Biases','ThoughtSpot','Sigma']},
+  {id:2,num:'02',name:'Storage & Database',desc:'Where data lives — relational, NoSQL, warehouses, lakehouses, and vector databases',cos:['Snowflake','Databricks','MongoDB','Pinecone','ClickHouse','Neo4j','Weaviate']},
+  {id:1,num:'01',name:'Infrastructure & Ingestion',desc:'The foundation — compute, cloud platforms, and the pipelines that bring data into the stack',cos:['AWS','NVIDIA','CoreWeave','Fivetran','Confluent','Groq','Redpanda']},
+];
+
+const LAYERS = {
+  1:{name:'Infrastructure & Ingestion',num:'Layer 1 of 5',
+    thesis:`The foundation of the data stack. Hyperscalers provide the base compute and storage; AI compute specialists (neoclouds) have carved out a distinct GPU-dense category; ingestion tools move data from source systems into the stack. AI has fundamentally changed this layer — IBM's $11B acquisition of Confluent and CoreWeave's 2026 IPO are the clearest signals that Layer 1 is now a strategic asset, not background plumbing.`,
+    stats:[{k:'IBM / Confluent',v:'$11B (2026)'},{k:'CoreWeave IPO val.',v:'~$23B (2026)'},{k:'Hyperscaler capex',v:'~$260B/yr combined'},{k:'Neocloud category',v:'~$50B+ AUM'}],
+    deals:[{co:'IBM / Confluent',t:'Real-time streaming = AI infrastructure. IBM pays 11B to own this.',type:'ma',date:'Mar 2026'},{co:'CoreWeave IPO',t:'Neocloud model validated. GPU-as-a-Service clears public markets.',type:'ipo',date:'Mar 2026'},{co:'IBM / HashiCorp',t:'Cloud infra software consolidation. 6.4B.',type:'ma',date:'Feb 2025'}],
+    subverts:[
+      {name:'Cloud / Compute',desc:'Hyperscalers provide the raw compute and storage on which everything else runs. AWS dominates at ~31% share; Azure growing fastest in enterprise; GCP strongest on AI/data narrative.',cos:['AWS','Microsoft Azure','Google Cloud','Oracle Cloud','Alibaba']},
+      {name:'AI Compute (Neoclouds)',desc:'Specialized GPU cloud built specifically for AI training and inference. Normal cloud infrastructure was not designed for the power density and interconnect requirements of modern AI workloads.',cos:['CoreWeave','NVIDIA','AMD','Lambda Labs','Crusoe','Together AI','Groq','Nebius']},
+      {name:'Data Ingestion / ETL / ELT',desc:'The pipelines moving data from source systems — CRMs, databases, event logs — into the stack. ETL transforms before loading; ELT loads first and transforms later inside the destination.',cos:['Fivetran','Airbyte','Informatica','Cloudera','Segment']},
+      {name:'Streaming / Real-Time',desc:"Moves data continuously instead of in batches. Required for AI agents and automated workflows — stale batch data is not sufficient for live systems. IBM's $11B Confluent acquisition signals this is now core infrastructure.",cos:['Confluent (IBM)','Redpanda','Amazon','Apache Kafka','RisingWave']},
+      {name:'Reverse ETL',desc:'Takes processed data from the warehouse and pushes it back into operational systems — Salesforce, HubSpot, ad platforms, customer success tools. The activation layer.',cos:['Hightouch','Census']},
+    ],
+    trends:[
+      {t:'<strong>AI is turning Layer 1 from background plumbing into a strategic constraint.</strong> NVIDIA GPU supply bottlenecks, Microsoft margin pressure from AI infrastructure costs, Alphabet directing 75B+ capex to servers and data centers — compute availability is now a competitive moat.'},
+      {t:'<strong>Neoclouds are a structurally distinct category.</strong> CoreWeave IPO confirmed the model: GPU-dense cloud focused exclusively on AI workloads, purpose-built for latency and interconnect profiles that general cloud cannot match efficiently.'},
+      {t:'<strong>Real-time streaming is no longer optional for production AI.</strong> IBM paid $11B for Confluent because AI agents cannot function on batch data. Streaming is the enablement layer for autonomous systems.'},
+      {t:'<strong>Data movement is being redesigned around AI readiness.</strong> Fivetran 2025 survey: majority of enterprise leaders plan to use proprietary data for LLMs, fewer than half believe their ingestion architecture is ready to support it.'},
+    ]
+  },
+  2:{name:'Storage & Database',num:'Layer 2 of 5',
+    thesis:`The largest sub-segment of data infrastructure by revenue. The category is undergoing structural reorganization: PostgreSQL is winning the AI-era database war at the application layer, the warehouse/lakehouse distinction is blurring as Snowflake and Databricks converge, and vector databases are consolidating from standalone products into features of existing databases. Both Databricks and Snowflake placed $1B+ bets on Postgres in 2025, signaling where operational data infrastructure is heading.`,
+    stats:[{k:'Snowflake market cap',v:'~$55B (Apr 2026)'},{k:'Databricks valuation',v:'$134B (Jan 2026)'},{k:'MongoDB (NASDAQ: MDB)',v:'~$18B (Apr 2026)'},{k:'Databricks / Neon',v:'$1B (2025)'}],
+    deals:[{co:'Databricks / Neon',t:'Serverless Postgres for developers and AI agents. Databricks bets on Postgres over proprietary DB.',type:'ma',date:'Oct 2025'},{co:'Snowflake / Crunchy Data',t:'Enterprise Postgres for AI workloads. Same thesis as Neon.',type:'ma',date:'Sep 2025'},{co:'Snowflake / Observe',t:'Data observability absorbed into the warehouse platform.',type:'ma',date:'Jan 2026'}],
+    subverts:[
+      {name:'Relational (SQL) Databases',desc:'Structured data in tables with explicit relationships. PostgreSQL is the de facto modern standard — actively winning against Oracle and MySQL for new workloads. AWS Aurora is managed Postgres/MySQL; CockroachDB adds distributed SQL.',cos:['Oracle DB','Microsoft Azure','AWS','CockroachDB','Supabase','PlanetScale','Neon']},
+      {name:'NoSQL / Document Databases',desc:'Schema-flexible document storage for application data. MongoDB leads but faces structural pressure from Postgres adding JSONB and vector support — the moat is narrowing. Hyperscaler-native alternatives capture a large share of greenfield workloads.',cos:['MongoDB','AWS','Azure','Google','Couchbase','Redis']},
+      {name:'Data Warehouses',desc:'Purpose-built for analytical queries on large structured datasets — not transactional processing. Snowflake pioneered the separation of compute and storage. The category is converging with lakehouses.',cos:['Snowflake','BigQuery','Redshift','Firebolt','Teradata','Starburst','Dremio']},
+      {name:'Data Lakes & Lakehouses',desc:'Large-scale storage for raw, mixed-format data. Lakehouses add query and structure capabilities on top. Databricks pioneered the lakehouse. Open table formats (Iceberg, Delta Lake) are the new battleground.',cos:['Databricks','AWS','Azure','Google','Cloudera']},
+      {name:'Vector Databases',desc:'Stores embeddings for semantic search and AI retrieval. Standalone vector DBs face consolidation pressure — MongoDB, Postgres, and Elasticsearch are all adding native vector capabilities, compressing the standalone market.',cos:['Pinecone','Weaviate','Qdrant','Milvus','MongoDB','Chroma']},
+      {name:'Specialized Databases',desc:'Purpose-built for specific data shapes — time-series for metrics/sensors, graph for relationship data, columnar for fast analytics.',cos:['Neo4j','InfluxData','ClickHouse','TimescaleDB','Elastic']},
+    ],
+    trends:[
+      {t:'<strong>PostgreSQL is winning the AI-era database war.</strong> Databricks paid $1B for Neon; Snowflake paid $250M for Crunchy Data. Stack Overflow data shows Postgres as the most-used database by developers at ~46%. Both hyperscalers and cloud-native data platforms are converging on Postgres as the default operational database.'},
+      {t:'<strong>The warehouse vs. lakehouse distinction is collapsing.</strong> Snowflake added lakehouse capabilities; Databricks added warehouse capabilities. Customers no longer need to choose. The platform that owns both wins the account.'},
+      {t:'<strong>Vector search is becoming a feature, not a product.</strong> MongoDB Atlas Vector Search, Postgres pgvector, Elasticsearch — established databases are all adding native vector support. Pure-play vector database vendors face a narrowing window before the market consolidates.'},
+      {t:'<strong>Agent-speed workloads require different database architectures.</strong> A single AI agent goal can trigger thousands of concurrent database operations per second. Legacy OLTP systems built for human-speed access patterns cannot handle agent-native concurrency profiles.'},
+    ]
+  },
+  3:{name:'Processing & Analytics',num:'Layer 3 of 5',
+    thesis:`The workbench layer — where raw stored data gets turned into something useful. Processing engines handle large-scale computation; ML platforms handle model workflows; transformation tools produce business-ready datasets; BI serves the front-end. The defining trend: standalone tools in every category are being absorbed into broader platforms. Databricks and Snowflake are both fighting for the same customer — one data platform that covers the entire pipeline from storage through analytics through ML.`,
+    stats:[{k:'Databricks valuation',v:'$134B (Jan 2026)'},{k:'dbt Labs valuation',v:'~$4B (2024)'},{k:'Databricks / Tecton',v:'$900M (2025)'},{k:'Power BI MAU',v:'~250M (2024)'}],
+    deals:[{co:'Databricks / Tecton',t:'ML feature stores absorbed into the lakehouse. 900M.',type:'ma',date:'Nov 2025'},{co:'Databricks / MosaicML',t:'Foundation model training and serving. 1.3B in 2023.',type:'ma',date:'Jun 2023'},{co:'Snowflake / Streamlit',t:'App framework for data apps. 800M in 2022.',type:'ma',date:'Mar 2022'}],
+    subverts:[
+      {name:'Data Processing Engines',desc:'Distributed systems that crunch large datasets across many machines. End users never see them — they power every downstream analytics result. Apache Spark, commercialized by Databricks, is the dominant standard.',cos:['Databricks','AWS','Google Cloud','Azure','Imply']},
+      {name:'ML Platforms / MLOps',desc:'Tools to build, train, deploy, and monitor ML models. Pure-play MLOps vendors are being absorbed — Databricks acquired MosaicML and Tecton; hyperscalers have equivalent managed services. Standalone MLOps is shrinking as a category.',cos:['Databricks','SageMaker','Vertex AI','Weights & Biases','Hugging Face','Anyscale','Modal']},
+      {name:'Data Transformation',desc:"Where raw warehouse data becomes trusted business-ready datasets. dbt (data build tool) created the analytics engineering discipline — SQL-based transformation as first-class software. Category is mature and dbt dominates.",cos:['dbt Labs','Coalesce','SQLMesh','Google']},
+      {name:'Business Intelligence & Visualization',desc:'Front-end dashboards and analytics for business users. Power BI dominates by distribution through Microsoft. Tableau lost ground post-Salesforce. The category is under pressure from conversational AI — if users can ask Gemini/GPT what their churn rate is, they may stop using dashboards.',cos:['Power BI','Tableau','Looker','ThoughtSpot','Sigma','Mode','Metabase','Grafana']},
+    ],
+    trends:[
+      {t:'<strong>Standalone tools are being absorbed into platforms.</strong> Databricks has bought processing (Spark), ML (MosaicML), feature stores (Tecton), and warehouse (through lakehouse). Customers are consolidating vendors — fewer SKUs, one relationship.'},
+      {t:'<strong>Analytics and ML are now one workflow.</strong> Databricks unified the data pipeline with the model pipeline. Data science teams no longer hand off to a separate ML team with separate infrastructure.'},
+      {t:'<strong>BI is under structural pressure from LLM interfaces.</strong> If a user can type "what was my Q1 churn by segment" and get a direct answer, the traditional dashboard ceases to be the primary analytical interface. Every BI vendor is racing to build a natural language front-end.'},
+      {t:'<strong>Data transformation is becoming a compliance and trust function.</strong> As AI systems consume more business data, the quality and traceability of that data matters more. dbt-style transformation layers are becoming part of AI governance, not just analytics prep.'},
+    ]
+  },
+  4:{name:'Application & Intelligence',num:'Layer 4 of 5',
+    thesis:`Where the stack becomes a product and generates visible business value. The most significant structural shift in 2026: AI agents are emerging as a distinct architecture layer — not features inside existing applications, but autonomous systems that can coordinate tasks across multiple data sources and tools. The system of record (CRM, ITSM, ERP) is losing strategic primacy as AI collapses the gap between data and action. Whoever controls the agent execution environment controls the next decade of enterprise software value.`,
+    stats:[{k:'OpenAI valuation',v:'$157B (Sep 2025)'},{k:'Anthropic valuation',v:'$60B (2025)'},{k:'Cursor valuation',v:'~$9B (2025)'},{k:'Glean valuation',v:'$4.6B (2025)'}],
+    deals:[{co:'Blackstone+Vista / Smartsheet',t:'$8.4B take-private. PE still buying SaaS at scale.',type:'ma',date:'Jan 2025'},{co:'IBM / Apptio',t:'IT spend management absorb into IBM AI automation portfolio. 4.6B.',type:'ma',date:'Aug 2023'},{co:'Salesforce / Slack',t:'Workflow control point acquisition. 27.7B in 2021.',type:'ma',date:'Jul 2021'}],
+    subverts:[
+      {name:'Embedded Analytics & Operational Intelligence',desc:'Intelligence embedded directly into operational workflows — not requiring a separate dashboard or tool. The output surfaces where decisions actually happen.',cos:['Hightouch','Census','ThoughtSpot','Amplitude','Mixpanel','Segment','Posthog']},
+      {name:'AI Agent Platforms',desc:'Systems that reason through multi-step tasks, use tools, and coordinate actions toward a goal. The newest and least settled category in enterprise software. LangChain and LlamaIndex are the dominant open-source orchestration frameworks.',cos:['OpenAI','Anthropic','Google','LangChain','LlamaIndex','Mistral','Cohere']},
+      {name:'AI-Native Applications',desc:'End-user products built with AI as the core value proposition, not a feature bolted on. This is where the layers below become visible to the customer and where most of the venture capital is flowing.',cos:['Glean','Cursor','Harvey','Hippocratic AI','Sierra','Perplexity','Scale AI']},
+    ],
+    trends:[
+      {t:'<strong>The system of record is losing primacy.</strong> a16z has argued that AI collapses the distance between intent and execution — CRM and ITSM systems are shifting from passive data stores to autonomous workflow engines. The platform that owns agent execution owns the account.'},
+      {t:'<strong>AI agents are a structural new layer.</strong> A single agent goal can trigger 5,000 sub-tasks, database queries, and API calls in milliseconds — existing enterprise infrastructure interprets this as a DDoS attack. Agent-native infrastructure is a new technical requirement.'},
+      {t:'<strong>AI-native apps are growing faster than any previous software category.</strong> Cursor went from launch to $9B valuation in under two years. Glean at $4.6B. The speed of value creation at the application layer is compressing typical venture timelines.'},
+      {t:'<strong>LLM commoditization is real.</strong> OpenAI, Anthropic, Gemini, Mistral — model quality is converging. The durable competitive moat is shifting to distribution, workflow integration, and proprietary data — not raw model capability.'},
+    ]
+  },
+  5:{name:'Governance, Security & Observability',num:'Layer 5 of 5',
+    thesis:`The control layer sitting across all other layers — not primarily producing data, but ensuring the rest of the stack is trustworthy, secure, and compliant. Google's $32B acquisition of Wiz is the clearest signal this layer has become a primary strategic battleground. As AI automation increases, the cost of failures in governance, security, and observability compounds — bad data making AI decisions, security breaches in AI pipelines, and silent failures in automated systems are all becoming existential risks rather than IT problems.`,
+    stats:[{k:'Google / Wiz',v:'$32B (Mar 2026)'},{k:'PANW / Chronosphere',v:'$3.35B (Jan 2026)'},{k:'Cisco / Splunk',v:'$29.6B (Mar 2024)'},{k:'Datadog market cap',v:'~$37B (Apr 2026)'}],
+    deals:[{co:'Google / Wiz',t:'Largest pure-software acquisition ever. Cloud security is now a GCP pillar.',type:'ma',date:'Mar 2026'},{co:'Palo Alto / Chronosphere',t:'Observability is security infrastructure. Platform play.',type:'ma',date:'Jan 2026'},{co:'Cisco / Splunk',t:'Network security meets observability. 29.6B.',type:'ma',date:'Mar 2024'}],
+    subverts:[
+      {name:'Data Governance & Catalog',desc:"Knowing what data exists, what it means, where it lives, and who can access it. Platform-native catalogs (Databricks Unity, Snowflake Polaris) are absorbing standalone vendors. Collibra and Alation are fighting to remain independent data intelligence platforms.",cos:['Collibra','Alation','Atlan','Databricks','Snowflake']},
+      {name:'Data Observability',desc:'Monitoring data pipeline health — detecting broken ETL jobs, schema changes, missing data, anomalies — before they corrupt models or dashboards. Monte Carlo is the category leader; Datadog is the broader observability platform with data coverage.',cos:['Monte Carlo','Datadog','Bigeye','Acceldata','Grafana','New Relic','Dynatrace']},
+      {name:'Data Security & Privacy',desc:'Protecting data at rest and in motion, access controls, and regulatory compliance. Security and observability are converging — PANW acquired Chronosphere, framing observability as security. Google acquired Wiz for $32B.',cos:['Wiz (Google)','Immuta','Privacera','OneTrust','BigID','Cloudflare','CyberArk']},
+      {name:'Workflow Orchestration',desc:'Coordinates the order, timing, and dependencies of data jobs and pipelines. Apache Airflow is the standard; Astronomer commercializes it for enterprise; Prefect and Dagster offer modern alternatives with better developer experience.',cos:['Astronomer','Prefect','Dagster','AWS','Google']},
+    ],
+    trends:[
+      {t:'<strong>Security and observability are converging.</strong> PANW acquired Chronosphere ($3.35B) explicitly framing observability as security infrastructure. Google acquired Wiz ($32B) to make cloud security a core pillar. The functional separation between "monitoring" and "security" is dissolving.'},
+      {t:'<strong>Governance is being absorbed into core data platforms.</strong> Databricks Unity Catalog and Snowflake Polaris are platform-native governance layers — they control access, lineage, and compliance from within the data platform itself. This is existential for standalone catalog vendors.'},
+      {t:'<strong>AI makes Layer 5 failures exponentially more costly.</strong> Bad data making business decisions via AI agents, hallucinated outputs from corrupted training data, security breaches in AI model pipelines — the downstream blast radius of governance/security failures scales with AI adoption.'},
+      {t:'<strong>Regulatory pressure is creating real enforcement teeth.</strong> EU AI Act high-risk provisions took effect December 2025. GDPR enforcement is increasing for AI data processing. SOC 2 requirements are expanding. Compliance is becoming a product category driver, not just a procurement checkbox.'},
+    ]
+  }
+};
+
+const COMPANIES = {
+  1:{rows:[
+    {name:'Cloud / Compute',cos:[{n:'AWS',t:'bigtech',d:'~31% cloud market'},{n:'Microsoft Azure',t:'bigtech',d:'~24% cloud market'},{n:'Google Cloud',t:'bigtech',d:'~12% cloud market'},{n:'Oracle Cloud',t:'public',d:'NYSE: ORCL'},{n:'Alibaba',t:'public',d:'China cloud leader'}]},
+    {name:'AI Compute / Neoclouds',cos:[{n:'CoreWeave',t:'public',d:'IPO Mar 2026 ~$23B'},{n:'NVIDIA',t:'public',d:'NASDAQ: NVDA'},{n:'AMD',t:'public',d:'NASDAQ: AMD'},{n:'Lambda Labs',t:'venture',d:'Private GPU cloud'},{n:'Crusoe',t:'venture',d:'$1.4B raised 2025'},{n:'Together AI',t:'venture',d:'Series B'},{n:'Groq',t:'venture',d:'$640M Series D 2024'},{n:'Nebius',t:'public',d:'Spinout of Yandex'}]},
+    {name:'Data Ingestion / ETL',cos:[{n:'Fivetran',t:'pe',d:'$5.6B val. (Thoma Bravo)'},{n:'Airbyte',t:'venture',d:'Open-source ELT'},{n:'Informatica',t:'public',d:'NASDAQ: INFA'},{n:'Segment',t:'bigtech',d:'Twilio-owned CDP'},{n:'Cloudera',t:'pe',d:'KKR / CD&R'}]},
+    {name:'Streaming / Real-Time',cos:[{n:'Confluent (IBM)',t:'public',d:'$11B acq. Mar 2026'},{n:'Redpanda',t:'venture',d:'Kafka-compatible'},{n:'Amazon',t:'bigtech',d:'Kinesis'},{n:'RisingWave',t:'venture',d:'Cloud-native stream DB'}]},
+    {name:'Reverse ETL',cos:[{n:'Hightouch',t:'venture',d:'$150M+ raised'},{n:'Census',t:'venture',d:'Series B'}]},
+  ]},
+  2:{rows:[
+    {name:'Relational (SQL)',cos:[{n:'Oracle DB',t:'public',d:'NYSE: ORCL'},{n:'Microsoft Azure',t:'bigtech',d:'SQL Server / Aurora'},{n:'AWS',t:'bigtech',d:'Aurora (Postgres/MySQL)'},{n:'CockroachDB',t:'venture',d:'Distributed SQL'},{n:'Supabase',t:'venture',d:'Postgres-native'},{n:'Neon',t:'pe',d:'$1B Databricks acq.'},{n:'PlanetScale',t:'venture',d:'MySQL serverless'}]},
+    {name:'NoSQL / Document',cos:[{n:'MongoDB',t:'public',d:'NASDAQ: MDB'},{n:'AWS',t:'bigtech',d:'DynamoDB'},{n:'Azure',t:'bigtech',d:'Cosmos DB'},{n:'Google',t:'bigtech',d:'Firestore'},{n:'Couchbase',t:'public',d:'NASDAQ: BASE'},{n:'Redis',t:'pe',d:'Redis Inc.'}]},
+    {name:'Data Warehouses',cos:[{n:'Snowflake',t:'public',d:'NYSE: SNOW'},{n:'BigQuery',t:'bigtech',d:'Google — serverless'},{n:'Redshift',t:'bigtech',d:'AWS — managed'},{n:'Firebolt',t:'venture',d:'Speed-focused warehouse'},{n:'Teradata',t:'public',d:'NYSE: TDC — enterprise legacy'},{n:'Starburst',t:'venture',d:'Trino-based query engine'},{n:'Dremio',t:'venture',d:'Data lakehouse platform'}]},
+    {name:'Data Lakes & Lakehouses',cos:[{n:'Databricks',t:'pe',d:'$134B val. Jan 2026'},{n:'AWS',t:'bigtech',d:'S3 + Lake Formation'},{n:'Azure',t:'bigtech',d:'ADLS Gen2'},{n:'Google',t:'bigtech',d:'GCS + BigLake'},{n:'Cloudera',t:'pe',d:'CDP platform'}]},
+    {name:'Vector Databases',cos:[{n:'Pinecone',t:'venture',d:'$100M+ raised'},{n:'Weaviate',t:'venture',d:'Series B — open source'},{n:'Qdrant',t:'venture',d:'Rust-based, fast filtering'},{n:'Milvus',t:'venture',d:'Open source; Zilliz commercial'},{n:'Chroma',t:'venture',d:'Open-source, dev-focused'}]},
+    {name:'Specialized Databases',cos:[{n:'Neo4j',t:'pe',d:'Graph — B2B leader'},{n:'InfluxData',t:'venture',d:'Time-series standard'},{n:'ClickHouse',t:'venture',d:'$2.25B val. — OLAP columnar'},{n:'TimescaleDB',t:'venture',d:'Postgres time-series'},{n:'Elastic',t:'public',d:'NYSE: ESTC — search + observability'}]},
+  ]},
+  3:{rows:[
+    {name:'Processing Engines',cos:[{n:'Databricks',t:'pe',d:'$134B; Apache Spark standard'},{n:'AWS',t:'bigtech',d:'EMR — managed Spark/Hive'},{n:'Google Cloud',t:'bigtech',d:'Dataproc / Dataflow'},{n:'Azure',t:'bigtech',d:'HDInsight / Synapse'},{n:'Starburst',t:'venture',d:'Distributed SQL query'},{n:'Dremio',t:'venture',d:'Arrow-native query engine'}]},
+    {name:'ML Platforms / MLOps',cos:[{n:'Databricks',t:'pe',d:'MosaicML + Tecton + MLflow'},{n:'SageMaker',t:'bigtech',d:'AWS full ML lifecycle'},{n:'Vertex AI',t:'bigtech',d:'Google end-to-end ML'},{n:'Weights & Biases',t:'venture',d:'$1B val. — experiment tracking'},{n:'Hugging Face',t:'venture',d:'$4.5B — model hub + training'},{n:'Anyscale',t:'venture',d:'Ray-based distributed ML'},{n:'Modal',t:'venture',d:'Serverless GPU infra'}]},
+    {name:'Data Transformation',cos:[{n:'dbt Labs',t:'venture',d:'$4B val. — analytics engineering'},{n:'Coalesce',t:'venture',d:'Visual transformation platform'},{n:'SQLMesh',t:'venture',d:'Open-source dbt alternative'},{n:'Google',t:'bigtech',d:'Dataform (acquired)'}]},
+    {name:'BI & Visualization',cos:[{n:'Power BI',t:'bigtech',d:'Microsoft — dominant in enterprise'},{n:'Tableau',t:'bigtech',d:'Salesforce-owned'},{n:'Looker',t:'bigtech',d:'Google-owned'},{n:'ThoughtSpot',t:'venture',d:'$4.2B — AI-native search'},{n:'Sigma',t:'venture',d:'Series D — spreadsheet-style BI'},{n:'Mode',t:'pe',d:'Acquired by Thoughtspot 2023'},{n:'Grafana',t:'venture',d:'$6B — open-source observability/BI'},{n:'Metabase',t:'venture',d:'Open-source BI for smaller teams'}]},
+  ]},
+  4:{rows:[
+    {name:'Embedded Analytics',cos:[{n:'Hightouch',t:'venture',d:'Reverse ETL + data activation'},{n:'Census',t:'venture',d:'Warehouse-native reverse ETL'},{n:'Amplitude',t:'public',d:'NASDAQ: AMPL — product analytics'},{n:'Mixpanel',t:'pe',d:'Event analytics, Series C'},{n:'Posthog',t:'venture',d:'Open-source product analytics'},{n:'Segment',t:'bigtech',d:'Twilio CDP — customer data unification'}]},
+    {name:'AI Agent Platforms',cos:[{n:'OpenAI',t:'venture',d:'$157B — GPT-4o, Operator, API'},{n:'Anthropic',t:'venture',d:'$60B — Claude, Amazon/Google backed'},{n:'Google',t:'bigtech',d:'Gemini — agent platform'},{n:'LangChain',t:'venture',d:'Open-source LLM orchestration'},{n:'LlamaIndex',t:'venture',d:'Data context for LLMs'},{n:'Mistral',t:'venture',d:'EU-based open-source models'},{n:'Cohere',t:'venture',d:'Enterprise LLM API'}]},
+    {name:'AI-Native Applications',cos:[{n:'Glean',t:'venture',d:'$4.6B — enterprise AI search'},{n:'Cursor',t:'venture',d:'~$9B — AI code editor'},{n:'Harvey',t:'venture',d:'$3B — legal AI'},{n:'Hippocratic AI',t:'venture',d:'$500M — healthcare AI agents'},{n:'Sierra',t:'venture',d:'$4.5B — customer service AI'},{n:'Perplexity',t:'venture',d:'$9B — AI-native search'},{n:'Scale AI',t:'venture',d:'$14B — AI data and RLHF'}]},
+  ]},
+  5:{rows:[
+    {name:'Data Governance',cos:[{n:'Collibra',t:'pe',d:'$3.3B — enterprise data catalog'},{n:'Alation',t:'pe',d:'$1.7B — catalog + governance'},{n:'Atlan',t:'venture',d:'Series C — modern data catalog'},{n:'Databricks',t:'pe',d:'Unity Catalog — platform-native'},{n:'Snowflake',t:'public',d:'Polaris — platform-native'}]},
+    {name:'Data Observability',cos:[{n:'Monte Carlo',t:'venture',d:'$1.2B — data reliability leader'},{n:'Datadog',t:'public',d:'NASDAQ: DDOG — $37B+ market cap'},{n:'Bigeye',t:'venture',d:'Column-level data quality'},{n:'Acceldata',t:'venture',d:'Multi-cloud data observability'},{n:'Grafana',t:'venture',d:'Open-source metrics + dashboards'},{n:'New Relic',t:'public',d:'NYSE: NEWR — APM + observability'},{n:'Dynatrace',t:'public',d:'NYSE: DT — AI-driven observability'}]},
+    {name:'Security & Privacy',cos:[{n:'Wiz (Google)',t:'public',d:'$32B acq. Mar 2026'},{n:'Immuta',t:'venture',d:'$1B+ — data access governance'},{n:'Privacera',t:'venture',d:'Policy-based access control'},{n:'OneTrust',t:'pe',d:'$5.3B — privacy/compliance platform'},{n:'BigID',t:'venture',d:'Sensitive data discovery'},{n:'CyberArk',t:'public',d:'NASDAQ: CYBR — identity security'},{n:'Cloudflare',t:'public',d:'NYSE: NET — network security'}]},
+    {name:'Workflow Orchestration',cos:[{n:'Astronomer',t:'venture',d:'$1.5B — Airflow for enterprise'},{n:'Prefect',t:'venture',d:'Modern workflow automation'},{n:'Dagster',t:'venture',d:'Series C — data-aware workflows'},{n:'AWS',t:'bigtech',d:'Step Functions — managed'},{n:'Google',t:'bigtech',d:'Cloud Composer — managed Airflow'}]},
+  ]},
+};
+
+const CHIP_STAGES_DATA = [
+  {id:'materials',num:'01',name:'Raw Materials',sub:'Mining & Refining',
+   title:'Raw Materials & Critical Minerals',
+   body:`The supply chain begins with rare earth elements and critical minerals. Cobalt (DRC ~70% of global supply), lithium (Chile, Argentina, Australia — the Lithium Triangle), tantalum, tungsten, and rare earths (China ~80% of processed supply) are the foundational inputs. This concentration creates geopolitical risk that is now explicitly a national security priority. The US CHIPS and Science Act ($52B), EU Chips Act, and Japan's METI semiconductor strategy are all downstream responses to this concentration risk.`,
+   players:[{n:'Glencore',t:'public',d:'Cobalt — largest miner'},{n:'MP Materials',t:'public',d:'Rare earths (US) — Mountain Pass'},{n:'SQM',t:'public',d:'Lithium — Chile Atacama'},{n:'Albemarle',t:'public',d:'Lithium global'},{n:'Freeport-McMoRan',t:'public',d:'Copper'}],
+  },
+  {id:'design',num:'02',name:'Chip Design',sub:'Architecture & IP',
+   title:'Chip Design & Architecture (Fabless)',
+   body:`NVIDIA's H100/H200/B100 series defines the current AI training standard. AMD MI300X is the closest competitive GPU. The fabless model — design without manufacturing — means NVIDIA, AMD, Qualcomm, and Apple all outsource production to TSMC. ARM Holdings licenses instruction set architectures (ISAs) that underlie virtually all mobile chips and a growing share of datacenter chips. Google, Amazon, and Microsoft are investing heavily in custom silicon (TPU, Trainium, Maia) to reduce NVIDIA dependence — this is the most significant structural trend in chip design.`,
+   players:[{n:'NVIDIA',t:'public',d:'A100/H100/B100 — AI training standard'},{n:'AMD',t:'public',d:'MI300X — closest H100 competitor'},{n:'Intel',t:'public',d:'IDM — Gaudi AI accelerators'},{n:'ARM Holdings',t:'public',d:'ISA licensing — CPU architecture'},{n:'Qualcomm',t:'public',d:'Mobile + edge AI chips'},{n:'Apple',t:'bigtech',d:'M-series — custom silicon'},{n:'Google',t:'bigtech',d:'TPU v5 — custom AI training'},{n:'Amazon',t:'bigtech',d:'Trainium2 / Inferentia'},{n:'Groq',t:'venture',d:'LPU — inference speed record'}],
+  },
+  {id:'fab',num:'03',name:'Manufacturing',sub:'Foundry & Fabrication',
+   title:'Semiconductor Manufacturing (Foundry)',
+   body:`TSMC manufactures approximately 90% of the world's advanced logic chips (below 10nm). Every NVIDIA GPU, every Apple Silicon M-chip, every AMD CPU — all made at TSMC. The capital intensity is staggering: a leading-edge fab costs $20B+ and requires decades of process engineering knowledge that cannot be replicated quickly. TSMC's Arizona fab (N4 process) achieved first production in April 2026, representing the US's first advanced domestic chip production. Samsung Foundry is TSMC's main competitor but trails significantly in process yields. Intel Foundry is attempting to re-enter at competitive nodes after years of delays.`,
+   players:[{n:'TSMC',t:'public',d:'Taiwan — ~90% of advanced logic'},{n:'Samsung',t:'public',d:'Korea — foundry + design'},{n:'Intel',t:'public',d:'IDM — Arizona, Ohio, Germany fabs'},{n:'GlobalFoundries',t:'public',d:'Mature nodes (22nm-130nm)'},{n:'SMIC',t:'public',d:'China domestic (14nm)'}],
+  },
+  {id:'packaging',num:'04',name:'Advanced Packaging',sub:'HBM & Interconnect',
+   title:'Advanced Packaging & Memory',
+   body:`Advanced packaging is where chips and high-bandwidth memory (HBM) are assembled into complete compute packages. This step is increasingly where performance and power efficiency are determined. HBM (High Bandwidth Memory) stacked on GPU dies — provided by SK Hynix, Samsung, and Micron — is a critical bottleneck: NVIDIA allocates HBM capacity before GPUs themselves. CoWoS (Chip-on-Wafer-on-Substrate) packaging by TSMC is required for H100/H200. SK Hynix has a near-monopoly on HBM3E for NVIDIA.`,
+   players:[{n:'SK Hynix',t:'public',d:'HBM3E — NVIDIA primary supplier'},{n:'Samsung',t:'public',d:'HBM + DRAM + packaging'},{n:'Micron',t:'public',d:'NASDAQ: MU — US HBM3E supplier'},{n:'TSMC',t:'public',d:'CoWoS — 3D packaging for AI chips'},{n:'ASE Technology',t:'public',d:'ATP — largest OSAT globally'}],
+  },
+  {id:'integration',num:'05',name:'System Integration',sub:'Server Assembly & Infrastructure',
+   title:'Server Assembly & Data Center Infrastructure',
+   body:`Packaged chips are assembled into AI servers and rack systems. An NVIDIA H100 DGX server (8x H100s, NVLink interconnect) costs $200K–$400K depending on configuration. Modern AI racks consume 100kW+ vs. 5–15kW for traditional CPU racks — fundamentally changing data center power and cooling requirements. Supermicro leads in AI server supply; Dell and HPE serve enterprise segments; Foxconn is the dominant ODM (original design manufacturer) for hyperscalers.`,
+   players:[{n:'Supermicro',t:'public',d:'NASDAQ: SMCI — AI server leader'},{n:'Dell Technologies',t:'public',d:'NYSE: DELL — enterprise AI servers'},{n:'HPE',t:'public',d:'NYSE: HPE — ProLiant AI systems'},{n:'Foxconn',t:'public',d:'ODM — largest contract manufacturer'},{n:'Quanta Computer',t:'public',d:'ODM — hyperscaler racks'}],
+  },
+  {id:'cloud',num:'06',name:'Cloud & AI Infrastructure',sub:'Hyperscalers & Neoclouds',
+   title:'Cloud Platforms & AI Infrastructure Providers',
+   body:`Assembled servers are deployed in data centers by hyperscalers and specialized AI cloud providers. Hyperscalers (AWS ~31%, Azure ~24%, GCP ~12%) are each spending $75–100B annually on AI infrastructure. CoreWeave's March 2026 IPO validated the neocloud model — GPU-dense cloud built exclusively for AI workloads, capturing demand that hyperscalers cannot serve at the price/performance point that AI labs and enterprises require. The $40B sale of Aligned Data Centers in late 2025 was the largest data center transaction ever, signaling institutional capital flooding the physical AI infrastructure layer.`,
+   players:[{n:'AWS',t:'bigtech',d:'~31% cloud market share'},{n:'Microsoft Azure',t:'bigtech',d:'~24% — growing fastest'},{n:'Google Cloud',t:'bigtech',d:'~12% — best AI/data narrative'},{n:'CoreWeave',t:'public',d:'IPO Mar 2026 — GPU cloud specialist'},{n:'Lambda Labs',t:'venture',d:'GPU cloud for AI labs'},{n:'Crusoe',t:'venture',d:'Stranded energy + AI compute'},{n:'Equinix',t:'public',d:'NASDAQ: EQIX — data center REIT'},{n:'Digital Realty',t:'public',d:'NYSE: DLR — data center REIT'}],
+  },
+];
+
+const SIGNALS_ALL = [
+  // M&A
+  {date:'Mar 2026',type:'ma',co:'IBM / Confluent',title:'IBM acquires Confluent for $11B in cash. Real-time streaming reframed as enterprise AI infrastructure, not a niche capability.',layer:[1],amt:'$11B'},
+  {date:'Mar 2026',type:'ma',co:'Google / Wiz',title:'Google closes $32B acquisition of Wiz — largest pure-software acquisition in history. Wiz joins Google Cloud as a standalone security pillar.',layer:[5],amt:'$32B'},
+  {date:'Feb 2026',type:'ma',co:'Palo Alto Networks / CyberArk',title:'PANW acquires CyberArk for ~$25.6B in cash and stock. Identity security becomes the missing fourth pillar of PANW\'s platform.',layer:[5],amt:'$25.6B'},
+  {date:'Jan 2026',type:'ma',co:'Palo Alto Networks / Chronosphere',title:'PANW acquires Chronosphere for $3.35B. Observability explicitly reframed as security infrastructure — convergence thesis plays out.',layer:[5],amt:'$3.35B'},
+  {date:'Jan 2026',type:'ma',co:'Snowflake / Observe',title:'Snowflake acquires Observe. Data observability absorbed into the warehouse platform rather than remaining a standalone product.',layer:[2,5],amt:'Undisclosed'},
+  {date:'Nov 2025',type:'ma',co:'Databricks / Tecton',title:'Databricks acquires Tecton for ~$900M. ML feature stores absorbed into the lakehouse platform. Standalone MLOps category shrinks.',layer:[3],amt:'~$900M'},
+  {date:'Oct 2025',type:'ma',co:'Databricks / Neon',title:'Databricks acquires Neon for $1B. Serverless Postgres for developers and AI agents. Databricks bets on open-source Postgres over proprietary DB.',layer:[2],amt:'$1B'},
+  {date:'Oct 2025',type:'ma',co:'AIP/BlackRock/MGX / Aligned Data Centers',title:'Consortium acquires Aligned Data Centers for $40B — largest data center transaction in history, more than doubling previous record.',layer:[1],amt:'$40B'},
+  {date:'Sep 2025',type:'ma',co:'Snowflake / Crunchy Data',title:'Snowflake acquires Crunchy Data for ~$250M. Enterprise PostgreSQL for AI workloads. Same Postgres thesis as Databricks/Neon a month later.',layer:[2],amt:'~$250M'},
+  {date:'Feb 2025',type:'ma',co:'IBM / HashiCorp',title:'IBM acquires HashiCorp for $6.4B. Cloud infrastructure software — Terraform, Vault — absorbed into IBM hybrid cloud platform.',layer:[1],amt:'$6.4B'},
+  {date:'Jan 2025',type:'ma',co:'Blackstone + Vista / Smartsheet',title:'Blackstone and Vista Equity Partners take Smartsheet private for $8.4B. PE still acquiring profitable SaaS at scale.',layer:[4],amt:'$8.4B'},
+  {date:'Mar 2024',type:'ma',co:'Cisco / Splunk',title:'Cisco completes $29.6B acquisition of Splunk. Security plus observability convergence thesis. Cisco gets telemetry data for security workflows.',layer:[5],amt:'$29.6B'},
+  {date:'Nov 2023',type:'ma',co:'Nasdaq / Adenza',title:'Nasdaq acquires Adenza from Thoma Bravo for $10.5B. Vertical data infrastructure for financial services risk management and regulatory reporting.',layer:[2],amt:'$10.5B'},
+  {date:'Aug 2023',type:'ma',co:'IBM / Apptio',title:'IBM acquires Apptio from Vista Equity for $4.6B. FinOps — IT spend management integrated into IBM\'s AIOps and automation portfolio.',layer:[4],amt:'$4.6B'},
+  // IPOs
+  {date:'Mar 2026',type:'ipo',co:'CoreWeave',title:'CoreWeave prices IPO at $40/share, values company at ~$23B. AI neocloud model validated by public markets. First major AI infrastructure IPO.',layer:[1],amt:'$23B valuation'},
+  // Raises
+  {date:'Jan 2026',type:'raise',co:'Databricks',title:'Databricks raises at $134B valuation — highest-valued private software company in history. $10B round, growing revenue 55%+ YoY.',layer:[2,3],amt:'$134B val.'},
+  {date:'Dec 2025',type:'raise',co:'Crusoe Energy',title:'Crusoe raises $1.4B Series E at $10B+ valuation. AI-optimized data center model — purpose-built for high-density GPU workloads with stranded energy sources.',layer:[1],amt:'$1.4B raised'},
+  {date:'Nov 2025',type:'raise',co:'xAI (Elon Musk)',title:'xAI raises $7.5B equity round at substantial valuation. Grok and Colossus cluster. Signals sustained institutional appetite for large-scale AI platform investment.',layer:[4],amt:'$7.5B raised'},
+  {date:'Sep 2025',type:'raise',co:'OpenAI',title:'OpenAI raises $6.6B at $157B valuation — largest VC round in history. Microsoft, SoftBank, Tiger among investors.',layer:[4],amt:'$157B val.'},
+  {date:'Jun 2025',type:'raise',co:'Glean',title:'Glean raises at $4.6B valuation. Enterprise AI search establishes itself as a category. 250K+ employees at Fortune 500 customers using the product.',layer:[4],amt:'$4.6B val.'},
+  {date:'Jan 2025',type:'raise',co:'Anthropic',title:'Anthropic raises at $60B valuation, backed by Amazon ($4B total), Google. Claude 3.5 establishes model quality competitive with GPT-4o.',layer:[4],amt:'$60B val.'},
+  {date:'Aug 2024',type:'raise',co:'Groq',title:'Groq raises $640M Series D from BlackRock at $2.8B valuation. LPU (Language Processing Unit) inference speed — 10x faster than GPU for sequential token generation.',layer:[1],amt:'$640M raised'},
+  // Regulatory
+  {date:'Dec 2025',type:'reg',co:'EU AI Act',title:'EU AI Act high-risk system provisions take effect. Enterprises must document data lineage, maintain model risk logs, and submit to third-party audits for certain AI applications.',layer:[5],amt:null},
+  {date:'Apr 2026',type:'reg',co:'TSMC Arizona',title:'TSMC Arizona fab achieves first commercial production of 4nm chips. First advanced-node US domestic semiconductor production. CHIPS Act milestone.',layer:[1],amt:null},
+  {date:'Dec 2025',type:'reg',co:'US Export Controls',title:'BIS expands chip export controls — restricts advanced GPU exports (H100-equivalent and above) to additional countries. NVIDIA revenue exposed to ~$5B+ annual risk.',layer:[1],amt:null},
+  // Product
+  {date:'Mar 2026',type:'prod',co:'NVIDIA Blackwell Ultra',title:'NVIDIA announces Blackwell Ultra B300/B300A architecture. 2.5x NVL72 performance versus H100 systems. Memory bandwidth doubles. Hyperscalers immediately accelerate orders.',layer:[1],amt:null},
+  {date:'Feb 2026',type:'prod',co:'AWS Trainium2',title:'AWS announces Trainium2 general availability. 30% reduction in AI training cost vs. prior generation. Reduces direct GPU dependence on NVIDIA for internal AWS workloads.',layer:[1],amt:null},
+];
+
+const SIG_SECTIONS = {
+  all:{name:'All Signals',trend:`Global data infrastructure M&A activity reached $69B+ in deal value across 113 transactions in 2025 — highest annual record. 2026 is tracking similarly with Google/Wiz ($32B), IBM/Confluent ($11B), and PANW/CyberArk ($25.6B) already closed. AI infrastructure (compute, security, streaming) is the primary deal driver; Postgres consolidation, observability convergence with security, and neocloud validation are the three defining structural themes.`},
+  1:{name:'Infrastructure & Ingestion',trend:`The physical compute and data movement layer is attracting the largest single deals in history. The $40B Aligned Data Centers transaction (2025), IBM/Confluent $11B (2026), and CoreWeave IPO (2026) define a market where infrastructure is now a primary strategic asset. Hyperscaler capex is running at $260B+ combined annually. Real-time streaming has shifted from niche capability to table-stakes AI infrastructure requirement.`},
+  2:{name:'Storage & Database',trend:`The Postgres thesis is the defining structural bet of 2025: both Databricks ($1B/Neon) and Snowflake ($250M/Crunchy Data) acquired Postgres companies within weeks of each other. Databricks' $134B valuation confirms the data platform model (storage + processing + AI) as the dominant architecture. Vector database consolidation is ongoing — standalone vendors are losing ground to established databases adding native vector support.`},
+  3:{name:'Processing & Analytics',trend:`Processing and analytics infrastructure is consolidating into fewer, larger platforms. Databricks dominates the data + AI workflow end-to-end. Standalone MLOps (Tecton for $900M) and feature stores are being absorbed. The BI front-end is under pressure from LLM interfaces — conversational data access is displacing traditional dashboards for high-frequency queries.`},
+  4:{name:'Application & Intelligence',trend:`The application layer is generating the largest venture rounds in history. OpenAI at $157B, Anthropic at $60B, xAI at $7.5B raise. AI-native applications (Cursor, Glean, Harvey) are growing faster than any prior software category. The structural question is whether AI agent platforms — not traditional SaaS applications — will capture the long-term value at this layer.`},
+  5:{name:'Governance, Security & Observability',trend:`The largest deals in data infrastructure history are happening at the control layer. Google paid $32B for Wiz. PANW paid $25.6B for CyberArk and $3.35B for Chronosphere in the same year. Cisco paid $29.6B for Splunk. The thesis is clear: security and observability are converging, and hyperscalers and platform security vendors are racing to own this layer before it becomes commoditized.`},
+};
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let curPg = 'home', curLayer = null, coPanel = false, selChipStage = null, curSigLayer = 'all', curSigType = 'all';
+
+// ══════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════
+function showPg(id) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  curPg = id;
+  window.scrollTo(0,0);
+}
+
+function showLayer(n) {
+  curLayer = n;
+  const d = LAYERS[n], c = LC[n];
+  document.getElementById('ld-dot').style.background = c;
+  document.getElementById('ld-num').textContent = d.num;
+  document.getElementById('ld-num').style.color = c;
+  document.getElementById('ld-title').textContent = d.name;
+  document.getElementById('ld-title').style.color = c;
+  document.getElementById('ld-thesis').textContent = d.thesis;
+  // Subverts
+  document.getElementById('ld-sg').innerHTML = d.subverts.map(sv =>
+    `<div class="sc"><div class="sn" style="color:${c}">${sv.name}</div><div class="sd">${sv.desc}</div><div class="scos">${sv.cos.map(co => mkChip(co)).join('')}</div></div>`
+  ).join('');
+  // Trends
+  document.getElementById('ld-trends').innerHTML = d.trends.map(t =>
+    `<div class="trit"><div class="trdot" style="background:${c}"></div><div class="trtxt">${t.t}</div></div>`
+  ).join('');
+  // Side stats
+  document.getElementById('ld-side-stats').innerHTML = `<div class="ss-title">Key Figures</div>${d.stats.map(s => `<div class="ss-row"><span class="ss-k">${s.k}</span><span class="ss-v">${s.v}</span></div>`).join('')}`;
+  // Recent deals
+  document.getElementById('ld-recent-deals').innerHTML = `<div class="ss-title" style="margin-bottom:14px;">Recent Signals</div>${d.deals.map(dl => `<div class="rd-item"><div class="rd-co">${dl.co}</div><div class="rd-t">${dl.t}</div><div class="rd-meta"><span class="rdm tpill ${dl.type}">${TLL[dl.type]}</span><span style="font-family:var(--mono);font-size:9px;color:var(--t3)">${dl.date}</span></div></div>`).join('')}`;
+  document.getElementById('ld-cos-btn').onclick = () => showCos(n);
+  document.getElementById('ld-tl-btn').onclick = () => { showCos(n); setTimeout(() => switchV('timeline'), 80); };
+  showPg('ld-pg');
+}
+
+function backFromCo() { if (curLayer) showLayer(curLayer); else showPg('home'); }
+
+// ══════════════════════════════════════
+// BUILD HOME STACK
+// ══════════════════════════════════════
+function buildStack() {
+  const root = document.getElementById('stack-root');
+  let html = '';
+  HOME_STACK.forEach((layer, i) => {
+    const c = LC[layer.id];
+    html += `<div class="sl-row" onclick="showLayer(${layer.id})">
+      <div class="lnum">${layer.num}</div>
+      <div class="lb" style="background:${c}"></div>
+      <div class="lc">
+        <div class="ll">
+          <div class="ln" style="color:${c}">${layer.name}</div>
+          <div class="ld">${layer.desc}</div>
+        </div>
+        <div class="logos-row">${layer.cos.map(co => mkChip(co)).join('')}</div>
+        <div class="la">→</div>
+      </div>
+    </div>`;
+    if (i < HOME_STACK.length-1) html += `<div class="fl" style="background:linear-gradient(to bottom,${c},${LC[HOME_STACK[i+1].id]})"></div>`;
+  });
+  root.innerHTML = html;
+}
+
+// ══════════════════════════════════════
+// COMPANY MAP
+// ══════════════════════════════════════
+function showCos(layerNum) {
+  curLayer = layerNum;
+  const data = COMPANIES[layerNum];
+  document.getElementById('co-title').textContent = LAYERS[layerNum].name + ' — Companies';
+  // Grid
+  let html = `<div class="gch"><div class="gchs"></div><div class="gchc vc">Venture</div><div class="gchc pe">PE / Private</div><div class="gchc pub">Public</div><div class="gchc bt">Big Tech</div></div>`;
+  data.rows.forEach(row => {
+    const bt={venture:[],pe:[],public:[],bigtech:[]};
+    row.cos.forEach(co => (bt[co.t]||[]).push(co));
+    html += `<div class="gss"><div class="gshc"><div class="gsn">${row.name}</div><div class="gsc">${row.cos.length} cos</div></div>
+      ${['venture','pe','public','bigtech'].map(type => `<div class="gcol">${(bt[type]||[]).map(co => {
+        const url = logoUrl(co.n);
+        const init = co.n.replace(/[^a-zA-Z0-9\s]/g,'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+        const imgHtml = url ? `<img style="width:18px;height:18px;object-fit:contain;border-radius:3px;position:absolute;top:0;left:0;" src="${url}" onerror="this.style.display='none'" alt="">` : '';
+        return `<div class="chip" onclick="openCoPanel('${co.n.replace(/'/g,"\\'")}')"><div class="clw">${imgHtml}<span class="cinit">${init}</span></div><span class="cname">${co.n}</span>${co.d?`<span style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-left:2px;">${co.d}</span>`:''}</div>`;
+      }).join('')}</div>`).join('')}
+    </div>`;
+  });
+  document.getElementById('grid-root').innerHTML = html;
+  buildTimeline(layerNum);
+  showPg('co-pg');
+  switchV('grid');
+}
+
+function buildTimeline(n) {
+  const sigs = SIGNALS_ALL.filter(s => s.layer.includes(n));
+  const yrs = ['2021','2022','2023','2024','2025','2026'];
+  const rows = COMPANIES[n]?.rows || [];
+  const ti = document.getElementById('tl-root');
+  let html = `<div class="ty-row">${yrs.map(y=>`<div class="ty">${y}</div>`).join('')}</div>`;
+  // All signals row
+  html += `<div class="trow"><div class="trl" style="font-size:11px;font-weight:500;color:var(--t2);">All Events</div><div class="tevs">`;
+  sigs.forEach((s,i) => {
+    const yr = s.date.split(' ')[1]; const yi = yrs.indexOf(yr); if(yi<0)return;
+    const pct = (yi + 0.3 + (i%4)*0.1) / yrs.length * 100;
+    html += `<div class="tev" style="left:${pct}%"><div class="tdot" style="width:9px;height:9px;border-radius:50%;background:${TLC[s.type]||'#888'}"></div><div class="ttt"><div class="ttco">${s.co}${s.amt?` · ${s.amt}`:''}</div><div class="ttd">${s.date} · ${s.type.toUpperCase()}</div><div class="ttb">${s.title.substring(0,110)}</div></div></div>`;
+  });
+  html += `</div></div>`;
+  // Per-subvertical rows
+  rows.forEach(row => {
+    html += `<div class="trow"><div class="trl">${row.name}</div><div class="tevs">`;
+    sigs.slice(0,8).forEach((s,i) => {
+      const yr = s.date.split(' ')[1]; const yi = yrs.indexOf(yr); if(yi<0)return;
+      const pct = (yi + 0.4 + (i%3)*0.12) / yrs.length * 100;
+      html += `<div class="tev" style="left:${pct}%"><div class="tdot" style="width:9px;height:9px;border-radius:50%;background:${TLC[s.type]||'#888'}"></div><div class="ttt"><div class="ttco">${s.co}</div><div class="ttd">${s.date}</div><div class="ttb">${s.title.substring(0,100)}</div></div></div>`;
+    });
+    html += `</div></div>`;
+  });
+  ti.innerHTML = html;
+}
+
+function switchV(v) {
+  document.getElementById('gv-btn').classList.toggle('on', v==='grid');
+  document.getElementById('tv-btn').classList.toggle('on', v==='timeline');
+  document.getElementById('gv').style.display = v==='grid' ? '' : 'none';
+  document.getElementById('tv-div').classList.toggle('on', v==='timeline');
+}
+
+function filterCo(layer, btn) {
+  document.querySelectorAll('.fr .fc').forEach(c=>c.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  if(layer!=='all' && COMPANIES[layer]) showCos(layer);
+}
+
+// ══════════════════════════════════════
+// COMPANY DETAIL PANEL
+// ══════════════════════════════════════
+const CO_DATA = {
+  AWS:{type:'bigtech',sub:'Cloud / Compute',raise:'~$2T+ market cap',desc:`AWS is the largest cloud provider globally (~31% market share). Runs on owned data centers. Revenue model: pay-per-use compute, storage, database, and managed services. Most enterprise data infrastructure runs on AWS. S3 is the de facto standard for data lake storage.`,team:'',backers:['Amazon'],notes:`If a company says "we're cloud-native" with no other context, assume AWS. It's the default.`},
+  NVIDIA:{type:'public',sub:'AI Compute',raise:'NASDAQ: NVDA ~$2.5T+ market cap',desc:`Designs GPUs — the dominant compute unit for AI training and inference. The H100/H200/B100 series defines current AI workload standards. NVIDIA does not manufacture — uses TSMC exclusively for advanced nodes. CUDA software ecosystem is a 15-year moat that is harder to replicate than the hardware itself.`,team:'Jensen Huang (CEO, founder)',backers:['Public'],notes:`Trying to buy NVIDIA GPUs today is like trying to buy scarce commodities. The H100 allocation process is the defining bottleneck for AI infrastructure in 2024-2025.`},
+  Snowflake:{type:'public',sub:'Data Warehouses',raise:'NYSE: SNOW',desc:`Cloud data warehouse that separated compute from storage — key architectural innovation that enables scale-out analytics without over-provisioning. Acquiring Postgres companies (Crunchy Data, Neon) shows the platform is moving toward operational data, not just analytics. Net revenue retention has been declining as market matures.`,team:'Sridhar Ramaswamy (CEO)',backers:['Public market'],notes:`Snowflake and Databricks are on a collision course. Both are building the same end-state platform from opposite starting points.`},
+  Databricks:{type:'pe',sub:'Data Lakes & Lakehouses',raise:'$134B valuation (Jan 2026)',desc:`Started as Apache Spark commercial platform; evolved into the lakehouse — a combined storage + processing + ML platform. $134B valuation is the highest for any private software company ever. Revenue growing 55%+ YoY with $4.8B run rate. AI products represent $1B of that. Net revenue retention >140%.`,team:'Ali Ghodsi (CEO, co-founder)',backers:['Andreessen Horowitz','Franklin Templeton','Fidelity','T. Rowe Price'],notes:`The Databricks IPO is the most anticipated software listing since Snowflake. Expected 2026. At $134B private, it will be one of the largest software IPOs in history if it happens at current valuation.`},
+  MongoDB:{type:'public',sub:'NoSQL / Document Databases',raise:'NASDAQ: MDB',desc:`Document database (BSON/JSON-style) for flexible application data. Growing pressure from Postgres + pgvector taking document + vector use cases. MongoDB Atlas (cloud-managed) is the primary revenue driver. Stock down 40%+ in 2026 as market prices in AI-era displacement risk.`,team:'Dev Ittycheria (CEO)',backers:['Public market'],notes:`The bear case: Postgres with JSONB support handles most MongoDB workloads, and pgvector takes the AI search use case. The bull case: MongoDB has 10 years of developer tooling and platform depth that doesn't disappear overnight.`},
+  OpenAI:{type:'venture',sub:'AI Agent Platforms',raise:'$157B valuation (Sep 2025)',desc:`Builds and operates GPT-4o, o1, o3 model series. Revenue model: API usage fees + ChatGPT Plus subscriptions. Operator (AI agent product), GPT store, and enterprise API are expansion vectors. $157B valuation implies the market believes OpenAI will capture a substantial share of the enterprise AI platform market.`,team:'Sam Altman (CEO)',backers:['Microsoft','SoftBank','Tiger','Thrive','Khosla'],notes:`The base case for OpenAI's valuation requires it to win at the platform layer — distribution, workflow integration, and enterprise contracts — not just model quality.`},
+  Anthropic:{type:'venture',sub:'AI Agent Platforms',raise:'$60B valuation (2025)',desc:`Builds Claude model series. Constitutional AI and RLHF safety focus differentiates from OpenAI. Amazon invested $4B total; Google invested ~$2B. Claude 3.5 Sonnet is competitive with GPT-4o on most benchmarks. Growing enterprise API adoption.`,team:'Dario Amodei (CEO), Daniela Amodei (President)',backers:['Amazon (~$4B)','Google (~$2B)','Spark Capital','Salesforce'],notes:`Anthropic is the most credible OpenAI competitor. The safety narrative is both genuine and commercially useful — regulated enterprises (finance, healthcare, legal) are preferring it.`},
+  CoreWeave:{type:'public',sub:'AI Compute / Neoclouds',raise:'IPO Mar 2026 ~$23B valuation',desc:`GPU-dense cloud built exclusively for AI training and inference. Started as a crypto mining company, pivoted to AI cloud in 2019. ~$500M annual revenue. IPO in March 2026 validated the neocloud model — GPU-as-a-Service for AI labs and enterprises. NVIDIA is a strategic investor and customer relationship partner.`,team:'Mike Intrator (CEO)',backers:['NVIDIA','Magnetar Capital','Coatue','Fidelity'],notes:`CoreWeave's IPO was the AI infrastructure canary. It went public but at the lower end of expectations — the market is still figuring out whether neocloud economics are structurally sound at scale.`},
+  Confluent:{type:'public',sub:'Streaming / Real-Time',raise:'Acquired by IBM for $11B (Mar 2026)',desc:`Enterprise streaming platform built on Apache Kafka. IBM acquired for $11B in March 2026 — framing real-time streaming as core enterprise AI infrastructure. Confluent's Cloud product was growing ~40% annually pre-acquisition.`,team:'Jay Kreps (CEO, co-founder)',backers:['IBM (acquirer)'],notes:`The IBM acquisition is the clearest single signal that real-time data movement has moved from "niche capability" to "required AI infrastructure layer."`},
+  Datadog:{type:'public',sub:'Data Observability',raise:'NASDAQ: DDOG ~$37B market cap',desc:`Observability platform covering infrastructure monitoring, APM, log management, security monitoring, and AI observability. 28,000+ customers. Expanding into security (SIEM, CSPM). PANW's acquisition of Chronosphere signals Datadog's observability territory is being contested from the security side.`,team:'Olivier Pomel (CEO, co-founder)',backers:['Public market'],notes:`Datadog is one of the few pure-play data infrastructure companies with sustained high revenue growth, strong NRR, and a credible multi-product platform story.`},
+  Wiz:{type:'public',sub:'Security & Privacy',raise:'Acquired by Google for $32B (Mar 2026)',desc:`Cloud security platform. Agentless scanning — no software to deploy, scans cloud environments in minutes. Was growing ARR 100%+ annually before acquisition. Rejected Microsoft acquisition offer of ~$23B in 2024, accepted Google at $32B in 2026.`,team:'Assaf Rappaport (CEO, co-founder)',backers:['Google (acquirer)'],notes:`The Wiz story is remarkable: founded in 2020, $32B exit in 2026. Six years from founding to the largest pure-software acquisition in history. The lesson is that cloud security was dramatically underowned as a category.`},
+  Fivetran:{type:'pe',sub:'Data Ingestion / ETL',raise:'$5.6B valuation (Thoma Bravo)',desc:`Automated data movement platform — 600+ pre-built connectors from source systems to data warehouses/lakes. The default ELT tool for Snowflake customers. Thoma Bravo acquired in 2021 for $5.6B. Revenue model is consumption-based on rows synced.`,team:'George Fraser (CEO)',backers:['Thoma Bravo (owner)'],notes:`Fivetran and Snowflake grew together — Fivetran's go-to-market was closely tied to Snowflake's rise. As Snowflake growth slows, Fivetran's growth is correlated.`},
+  dbt_Labs:{type:'venture',sub:'Data Transformation',raise:'~$4B valuation (2024)',desc:`Data transformation tool — lets analytics engineers write transformation logic in SQL, run it in the data warehouse, and build a dependency graph. Open-source core with commercial cloud product. Created the "analytics engineering" discipline. 30,000+ companies use the open-source version.`,team:'Tristan Handy (CEO)',backers:['Andreessen Horowitz','Sequoia','Altimeter'],notes:`dbt became a category-defining tool by aligning with the modern data stack (Snowflake + Fivetran + dbt) and investing heavily in community. The commercial tier has been harder to monetize than expected.`},
+};
+// Alias
+CO_DATA['dbt Labs'] = CO_DATA['dbt_Labs'];
+
+function openCoPanel(name) {
+  const d = CO_DATA[name];
+  if (!d) return;
+  const url = logoUrl(name);
+  const init = name.replace(/[^a-zA-Z0-9\s]/g,'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+  const imgHtml = url ? `<img src="${url}" onerror="this.style.display='none'" style="width:40px;height:40px;object-fit:contain;border-radius:6px;position:absolute;top:0;left:0;">` : '';
+  const typeColor = {public:TC.public,pe:TC.pe,venture:TC.venture,bigtech:TC.bigtech}[d.type]||'#888';
+  const typeLabel = {public:'Public Equity',pe:'PE / Private',venture:'Venture',bigtech:'Big Tech'}[d.type]||d.type;
+  document.getElementById('co-panel-content').innerHTML = `
+    <div class="cop-logo-row">
+      <div class="cop-logo-big">${imgHtml}<span class="cop-logo-init">${init}</span></div>
+      <div><div class="cop-name">${name}</div><div class="cop-raise">${d.raise||''}</div></div>
+    </div>
+    <div class="cop-metas">
+      <span class="cop-meta ${d.type}" style="color:${typeColor};border-color:${typeColor}33">${typeLabel}</span>
+      ${d.sub?`<span class="cop-meta">${d.sub}</span>`:''}
+    </div>
+    ${d.sub?`<div class="cop-subseg">${d.sub}</div>`:''}
+    <div class="cop-seclbl">Business</div>
+    <div class="cop-body">${d.desc||''}</div>
+    ${d.team?`<div class="cop-seclbl">Team</div><div class="cop-team">${d.team}</div>`:''}
+    ${d.backers&&d.backers.length?`<div class="cop-seclbl">Backers</div><div class="cop-backers">${d.backers.map(b=>`<span class="cop-backer">${b}</span>`).join('')}</div>`:''}
+    ${d.notes?`<div class="cop-seclbl">Notes</div><div class="cop-notes">${d.notes}</div>`:''}
+  `;
+  document.getElementById('co-panel').classList.add('on');
+  document.getElementById('co-overlay').classList.add('on');
+  coPanel = true;
+}
+
+function closeCoPanel() {
+  document.getElementById('co-panel').classList.remove('on');
+  document.getElementById('co-overlay').classList.remove('on');
+  coPanel = false;
+}
+
+// ══════════════════════════════════════
+// CHIP LIFECYCLE
+// ══════════════════════════════════════
+function buildChipDiagram() {
+  const root = document.getElementById('chip-stages-root');
+  root.innerHTML = CHIP_STAGES_DATA.map(stage =>
+    `<div class="chip-stg" id="cstg-${stage.id}" onclick="selChip('${stage.id}')">
+      <div class="cs-inner">
+        <div class="cs-num">${stage.num} / ${CHIP_STAGES_DATA.length.toString().padStart(2,'0')}</div>
+        <div class="cs-name">${stage.name}</div>
+        <div class="cs-sub">${stage.sub}</div>
+        <div class="cs-logos">${stage.players.slice(0,4).map(p => mkSmallLogo(p.n)).join('')}</div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function selChip(id) {
+  document.querySelectorAll('.chip-stg').forEach(s=>s.classList.remove('sel'));
+  document.getElementById(`cstg-${id}`).classList.add('sel');
+  selChipStage = id;
+  const stage = CHIP_STAGES_DATA.find(s=>s.id===id);
+  const det = document.getElementById('chip-detail');
+  det.innerHTML = `
+    <div class="cd-left">
+      <div class="cd-title">${stage.title}</div>
+      <div class="cd-body">${stage.body}</div>
+    </div>
+    <div class="cd-right">
+      <div class="cd-rlbl">Key Players</div>
+      <div class="cd-players">${stage.players.map(p => {
+        const url = logoUrl(p.n);
+        const init = p.n.replace(/[^a-zA-Z0-9\s]/g,'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+        const imgHtml = url ? `<img src="${url}" onerror="this.style.display='none'" style="width:20px;height:20px;object-fit:contain;position:absolute;top:0;left:0;">` : '';
+        return `<div class="cdp">
+          <div class="cdp-logo-wrap">${imgHtml}<span class="cdp-init">${init}</span></div>
+          <span class="pnm">${p.n}</span>
+          <span class="pdt">${p.d}</span>
+        </div>`;
+      }).join('')}</div>
+    </div>`;
+  det.classList.add('on');
+}
+
+// ══════════════════════════════════════
+// SIGNALS PAGE
+// ══════════════════════════════════════
+function buildSigTabs() {
+  const root = document.getElementById('sig-tabs-root');
+  const tabs = [{id:'all',name:'All Signals'},{id:1,name:'L1 Infrastructure'},{id:2,name:'L2 Storage'},{id:3,name:'L3 Analytics'},{id:4,name:'L4 Applications'},{id:5,name:'L5 Governance'}];
+  root.innerHTML = tabs.map(t => {
+    const cnt = t.id==='all' ? SIGNALS_ALL.length : SIGNALS_ALL.filter(s=>s.layer.includes(t.id)).length;
+    return `<div class="sig-tab${t.id===curSigLayer?' on':''}" onclick="setSigLayer(${typeof t.id==='number'?t.id:`'${t.id}'`}, this)">
+      <span class="st-name">${t.name}</span>
+      <span class="st-cnt">${cnt}</span>
+    </div>`;
+  }).join('');
+}
+
+function setSigLayer(layer, btn) {
+  curSigLayer = layer; curSigType = 'all';
+  document.querySelectorAll('.sig-tab').forEach(t=>t.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  renderSigFeed();
+}
+
+function renderSigFeed() {
+  const sec = SIG_SECTIONS[curSigLayer] || SIG_SECTIONS.all;
+  document.getElementById('sig-hdr').innerHTML = `<div class="ssh-title">${sec.name}</div><div class="ssh-trend">${sec.trend}</div>`;
+  // Type filters
+  const types = ['all','ma','raise','ipo','reg','prod'];
+  const tLabels = {all:'All',ma:'M&A',raise:'Fundraise',ipo:'IPO',reg:'Regulatory',prod:'Product'};
+  document.getElementById('sig-type-filters').innerHTML = types.map(t =>
+    `<button class="fc${t===curSigType?' on':''}" onclick="setSigType('${t}',this)">${tLabels[t]}</button>`
+  ).join('');
+  // Filter
+  let sigs = curSigLayer==='all' ? SIGNALS_ALL : SIGNALS_ALL.filter(s=>s.layer.includes(curSigLayer));
+  if(curSigType !== 'all') sigs = sigs.filter(s=>s.type===curSigType);
+  document.getElementById('sig-feed-root').innerHTML = sigs.map(s => `
+    <div class="sfi">
+      <div class="sfi-date">${s.date}</div>
+      <div class="sfi-dot" style="background:${TLC[s.type]}"></div>
+      <div>
+        <div class="sfi-co" style="color:${TLC[s.type]}">${s.co}<span class="tpill ${s.type}">${TLL[s.type]}</span>${s.amt?`<span style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-left:6px;">${s.amt}</span>`:''}</div>
+        <div class="sfi-title">${s.title}</div>
+      </div>
+    </div>`).join('');
+}
+
+function setSigType(type, btn) {
+  curSigType = type;
+  document.querySelectorAll('#sig-type-filters .fc').forEach(c=>c.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  renderSigFeed();
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  buildStack();
+  buildChipDiagram();
+  buildSigTabs();
+  renderSigFeed();
+  // Clicking home always rebuilds signal tabs in case layer was changed
+  document.getElementById('home').addEventListener('click', ()=>{}, {passive:true});
+});
+</script>
+</body>
+</html>
