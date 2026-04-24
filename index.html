@@ -283,6 +283,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
 .tpill.reg{color:var(--reg);border:1px solid rgba(251,113,133,.25);}
 .tpill.prod{color:var(--prod);border:1px solid rgba(74,222,128,.25);}
 
+/* ── RECENT ACTIVITY ── */
+.rec-act{margin-bottom:36px;}
+.rec-row{display:flex;gap:20px;padding:11px 0;border-bottom:1px solid var(--b1);}
+.rec-row:first-child{border-top:1px solid var(--b1);}
+.rec-amt{font-family:var(--mono);font-size:12px;font-weight:500;width:96px;flex-shrink:0;padding-top:2px;}
+.rec-body{flex:1;}
+.rec-co{font-family:var(--mono);font-size:10px;letter-spacing:0.04em;font-weight:500;margin-bottom:3px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+.rec-detail{font-size:12px;color:var(--t2);line-height:1.5;}
+.rec-date{font-family:var(--mono);font-size:9px;color:var(--t3);margin-top:3px;}
+/* All-layers separator row */
+.gls{padding:9px 60px;font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;border-bottom:1px solid var(--b1);background:var(--bg);}
+
 /* ── UTILITIES ── */
 .sep{height:1px;background:var(--b1);margin:0 60px;}
 </style>
@@ -362,9 +374,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
       <div class="sg" id="ld-sg"></div>
       <div class="lsl">Defining Trends</div>
       <div class="trlist" id="ld-trends"></div>
+      <div class="lsl" style="margin-top:36px;">Recent Activity</div>
+      <div id="ld-rec-act" class="rec-act"></div>
       <div class="l-acts">
         <button class="ab" id="ld-cos-btn">View Companies →</button>
-        <button class="ab sec" id="ld-tl-btn">Signal Timeline →</button>
       </div>
     </div>
     <div class="ld-side">
@@ -381,10 +394,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
       <div>
         <button class="bk" onclick="backFromCo()" style="margin-bottom:8px;">Back</button>
         <div class="cm-title" id="co-title">Company Map</div>
-      </div>
-      <div class="vt">
-        <button class="vb on" id="gv-btn" onclick="switchV('grid')">⊞ Grid</button>
-        <button class="vb" id="tv-btn" onclick="switchV('timeline')">⊶ Timeline</button>
       </div>
     </div>
     <div class="fr">
@@ -406,7 +415,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
       <div class="gch-wrap" id="grid-header-wrap"><div class="cg" id="grid-header-root"></div></div>
       <div class="cgw" id="grid-body-wrap"><div class="cg" id="grid-root"></div></div>
     </div>
-    <div id="tv-div" class="tv"><div class="tw" id="tl-root"></div></div>
   </div>
 </div>
 
@@ -801,10 +809,22 @@ function showLayer(n) {
   ).join('');
   // Side stats
   document.getElementById('ld-side-stats').innerHTML = `<div class="ss-title">Key Figures</div>${d.stats.map(s => `<div class="ss-row"><span class="ss-k">${s.k}</span><span class="ss-v">${s.v}</span></div>`).join('')}`;
-  // Recent deals
+  // Recent deals (side panel)
   document.getElementById('ld-recent-deals').innerHTML = `<div class="ss-title" style="margin-bottom:14px;">Recent Signals</div>${d.deals.map(dl => `<div class="rd-item"><div class="rd-co">${dl.co}</div><div class="rd-t">${dl.t}</div><div class="rd-meta"><span class="rdm tpill ${dl.type}">${TLL[dl.type]}</span><span style="font-family:var(--mono);font-size:9px;color:var(--t3)">${dl.date}</span></div></div>`).join('')}`;
+  // Recent activity (inline under trends)
+  const layerSigs = SIGNALS_ALL.filter(s => s.layer.includes(n));
+  document.getElementById('ld-rec-act').innerHTML = layerSigs.map(s => {
+    const amtDisplay = s.amt || TLL[s.type];
+    return `<div class="rec-row">
+      <div class="rec-amt" style="color:${TLC[s.type]}">${amtDisplay}</div>
+      <div class="rec-body">
+        <div class="rec-co"><span style="color:${TLC[s.type]}">${s.co}</span><span class="tpill ${s.type}">${TLL[s.type]}</span></div>
+        <div class="rec-detail">${s.title}</div>
+        <div class="rec-date">${s.date}</div>
+      </div>
+    </div>`;
+  }).join('');
   document.getElementById('ld-cos-btn').onclick = () => showCos(n);
-  document.getElementById('ld-tl-btn').onclick = () => { showCos(n); setTimeout(() => switchV('timeline'), 80); };
   showPg('ld-pg');
 }
 
@@ -858,53 +878,48 @@ function showCos(layerNum) {
     </div>`;
   });
   document.getElementById('grid-root').innerHTML = html;
-  // Sync horizontal scroll between sticky header and body
+  attachGridScrollSync();
+  showPg('co-pg');
+}
+
+function attachGridScrollSync() {
   const gBodyWrap = document.getElementById('grid-body-wrap');
   const gHdrWrap = document.getElementById('grid-header-wrap');
   gBodyWrap.onscroll = function() { gHdrWrap.scrollLeft = this.scrollLeft; };
-  buildTimeline(layerNum);
-  showPg('co-pg');
-  switchV('grid');
 }
 
-function buildTimeline(n) {
-  const sigs = SIGNALS_ALL.filter(s => s.layer.includes(n));
-  const yrs = ['2021','2022','2023','2024','2025','2026'];
-  const rows = COMPANIES[n]?.rows || [];
-  const ti = document.getElementById('tl-root');
-  let html = `<div class="ty-row">${yrs.map(y=>`<div class="ty">${y}</div>`).join('')}</div>`;
-  // All signals row
-  html += `<div class="trow"><div class="trl" style="font-size:11px;font-weight:500;color:var(--t2);">All Events</div><div class="tevs">`;
-  sigs.forEach((s,i) => {
-    const yr = s.date.split(' ')[1]; const yi = yrs.indexOf(yr); if(yi<0)return;
-    const pct = (yi + 0.3 + (i%4)*0.1) / yrs.length * 100;
-    html += `<div class="tev" style="left:${pct}%"><div class="tdot" style="width:9px;height:9px;border-radius:50%;background:${TLC[s.type]||'#888'}"></div><div class="ttt"><div class="ttco">${s.co}${s.amt?` · ${s.amt}`:''}</div><div class="ttd">${s.date} · ${s.type.toUpperCase()}</div><div class="ttb">${s.title.substring(0,110)}</div></div></div>`;
-  });
-  html += `</div></div>`;
-  // Per-subvertical rows
-  rows.forEach(row => {
-    html += `<div class="trow"><div class="trl">${row.name}</div><div class="tevs">`;
-    sigs.slice(0,8).forEach((s,i) => {
-      const yr = s.date.split(' ')[1]; const yi = yrs.indexOf(yr); if(yi<0)return;
-      const pct = (yi + 0.4 + (i%3)*0.12) / yrs.length * 100;
-      html += `<div class="tev" style="left:${pct}%"><div class="tdot" style="width:9px;height:9px;border-radius:50%;background:${TLC[s.type]||'#888'}"></div><div class="ttt"><div class="ttco">${s.co}</div><div class="ttd">${s.date}</div><div class="ttb">${s.title.substring(0,100)}</div></div></div>`;
+function showAllCos() {
+  curLayer = null;
+  document.getElementById('co-title').textContent = 'All Layers — Companies';
+  document.getElementById('grid-header-root').innerHTML = `<div class="gch"><div class="gchs"></div><div class="gchc vc">Venture</div><div class="gchc pe">PE / Private</div><div class="gchc pub">Public</div><div class="gchc bt">Big Tech</div></div>`;
+  let html = '';
+  [1,2,3,4,5].forEach(n => {
+    const data = COMPANIES[n];
+    const c = LC[n];
+    html += `<div class="gls" style="color:${c}">Layer ${n} — ${LAYERS[n].name}</div>`;
+    data.rows.forEach(row => {
+      const bt={venture:[],pe:[],public:[],bigtech:[]};
+      row.cos.forEach(co => (bt[co.t]||[]).push(co));
+      html += `<div class="gss"><div class="gshc"><div class="gsn">${row.name}</div><div class="gsc">${row.cos.length} cos</div></div>
+        ${['venture','pe','public','bigtech'].map(type => `<div class="gcol">${(bt[type]||[]).map(co => {
+          const url = logoUrl(co.n);
+          const init = co.n.replace(/[^a-zA-Z0-9\s]/g,'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+          const imgHtml = url ? `<img style="width:18px;height:18px;object-fit:contain;border-radius:3px;position:absolute;top:0;left:0;" src="${url}" onerror="this.style.display='none'" alt="">` : '';
+          return `<div class="chip" onclick="openCoPanel('${co.n.replace(/'/g,"\\'")}')"><div class="clw">${imgHtml}<span class="cinit">${init}</span></div><span class="cname">${co.n}</span>${co.d?`<span style="font-family:var(--mono);font-size:9px;color:var(--t3);margin-left:2px;">${co.d}</span>`:''}</div>`;
+        }).join('')}</div>`).join('')}
+      </div>`;
     });
-    html += `</div></div>`;
   });
-  ti.innerHTML = html;
-}
-
-function switchV(v) {
-  document.getElementById('gv-btn').classList.toggle('on', v==='grid');
-  document.getElementById('tv-btn').classList.toggle('on', v==='timeline');
-  document.getElementById('gv').style.display = v==='grid' ? '' : 'none';
-  document.getElementById('tv-div').classList.toggle('on', v==='timeline');
+  document.getElementById('grid-root').innerHTML = html;
+  attachGridScrollSync();
+  showPg('co-pg');
 }
 
 function filterCo(layer, btn) {
   document.querySelectorAll('.fr .fc').forEach(c=>c.classList.remove('on'));
   if(btn) btn.classList.add('on');
-  if(layer!=='all' && COMPANIES[layer]) showCos(layer);
+  if(layer==='all') showAllCos();
+  else if(COMPANIES[layer]) showCos(layer);
 }
 
 // ══════════════════════════════════════
