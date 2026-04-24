@@ -10,7 +10,7 @@
 :root{
   --bg:#000;--s1:#080808;--s2:#101010;--s3:#181818;
   --b1:#1c1c1c;--b2:#2a2a2a;--b3:#383838;
-  --t1:#f0f0f0;--t2:#888;--t3:#444;--t4:#2a2a2a;
+  --t1:#f0f0f0;--t2:#888;--t3:#666;--t4:#444;
   --accent:#4f8eff;--acc2:#7b6cff;
   --pub:#60a5fa;--pe:#a78bfa;--vc:#34d399;--bt:#f97316;
   --l1:#3b82f6;--l2:#6366f1;--l3:#8b5cf6;--l4:#a855f7;--l5:#7c3aed;
@@ -154,7 +154,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
 .ds{width:6px;height:6px;border-radius:50%;}
 .cgw{overflow-x:auto;padding-bottom:40px;}
 .cg{min-width:1100px;}
-.gch{display:grid;grid-template-columns:200px 1fr 1fr 1fr 1fr;border-bottom:1px solid var(--b1);background:var(--s1);position:sticky;top:52px;z-index:80;padding:0 60px;}
+.gch{display:grid;grid-template-columns:200px 1fr 1fr 1fr 1fr;border-bottom:1px solid var(--b1);background:var(--s1);padding:0 60px;}
+.gch-wrap{position:sticky;top:52px;z-index:80;background:var(--s1);overflow-x:hidden;border-bottom:1px solid var(--b1);}
 .gchs{border-right:1px solid var(--b1);}
 .gchc{padding:8px 14px;font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;text-align:center;border-right:1px solid var(--b1);}
 .gchc:last-child{border-right:none;}
@@ -401,7 +402,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
         <div class="di"><div class="ds" style="background:var(--bt)"></div>Big Tech</div>
       </div>
     </div>
-    <div id="gv" class="cgw"><div class="cg" id="grid-root"></div></div>
+    <div id="gv">
+      <div class="gch-wrap" id="grid-header-wrap"><div class="cg" id="grid-header-root"></div></div>
+      <div class="cgw" id="grid-body-wrap"><div class="cg" id="grid-root"></div></div>
+    </div>
     <div id="tv-div" class="tv"><div class="tw" id="tl-root"></div></div>
   </div>
 </div>
@@ -480,6 +484,11 @@ const DOM = {
   Cisco:'cisco.com', Splunk:'splunk.com', IBM:'ibm.com', 'Palo Alto Networks':'paloaltonetworks.com',
   TSMC:'tsmc.com', Samsung:'samsung.com', Foxconn:'foxconn.com', Supermicro:'supermicro.com',
   'Dell Technologies':'dell.com', HPE:'hpe.com', 'ARM Holdings':'arm.com',
+  Glencore:'glencore.com', 'MP Materials':'mpmaterials.com', SQM:'sqm.com',
+  Albemarle:'albemarle.com', 'Freeport-McMoRan':'fcx.com',
+  GlobalFoundries:'globalfoundries.com', SMIC:'smicintl.com',
+  'SK Hynix':'skhynix.com', 'ASE Technology':'aseglobal.com',
+  'Quanta Computer':'quantatw.com',
   Apple:'apple.com', Meta:'meta.com', Salesforce:'salesforce.com', Nebius:'nebius.ai',
   Equinix:'equinix.com', 'Digital Realty':'digitalrealty.com', 'Iron Mountain':'ironmountain.com',
   Cloudera:'cloudera.com', Palantir:'palantir.com', Redis:'redis.io', 'Apache Kafka':'kafka.apache.org',
@@ -575,7 +584,7 @@ const LAYERS = {
   },
   2:{name:'Storage & Database',num:'Layer 2 of 5',
     thesis:`The largest sub-segment of data infrastructure by revenue. The category is undergoing structural reorganization: PostgreSQL is winning the AI-era database war at the application layer, the warehouse/lakehouse distinction is blurring as Snowflake and Databricks converge, and vector databases are consolidating from standalone products into features of existing databases. Both Databricks and Snowflake placed $1B+ bets on Postgres in 2025, signaling where operational data infrastructure is heading.`,
-    stats:[{k:'Snowflake market cap',v:'~$55B (Apr 2026)'},{k:'Databricks valuation',v:'$134B (Jan 2026)'},{k:'MongoDB (NASDAQ: MDB)',v:'~$18B (Apr 2026)'},{k:'Databricks / Neon',v:'$1B (2025)'}],
+    stats:[{k:'Snowflake market cap',v:'~$50B (Apr 2026)'},{k:'Databricks valuation',v:'$134B (Jan 2026)'},{k:'MongoDB (NASDAQ: MDB)',v:'~$18B (Apr 2026)'},{k:'Databricks / Neon',v:'$1B (2025)'}],
     deals:[{co:'Databricks / Neon',t:'Serverless Postgres for developers and AI agents. Databricks bets on Postgres over proprietary DB.',type:'ma',date:'Oct 2025'},{co:'Snowflake / Crunchy Data',t:'Enterprise Postgres for AI workloads. Same thesis as Neon.',type:'ma',date:'Sep 2025'},{co:'Snowflake / Observe',t:'Data observability absorbed into the warehouse platform.',type:'ma',date:'Jan 2026'}],
     subverts:[
       {name:'Relational (SQL) Databases',desc:'Structured data in tables with explicit relationships. PostgreSQL is the de facto modern standard — actively winning against Oracle and MySQL for new workloads. AWS Aurora is managed Postgres/MySQL; CockroachDB adds distributed SQL.',cos:['Oracle DB','Microsoft Azure','AWS','CockroachDB','Supabase','PlanetScale','Neon']},
@@ -611,7 +620,7 @@ const LAYERS = {
   },
   4:{name:'Application & Intelligence',num:'Layer 4 of 5',
     thesis:`Where the stack becomes a product and generates visible business value. The most significant structural shift in 2026: AI agents are emerging as a distinct architecture layer — not features inside existing applications, but autonomous systems that can coordinate tasks across multiple data sources and tools. The system of record (CRM, ITSM, ERP) is losing strategic primacy as AI collapses the gap between data and action. Whoever controls the agent execution environment controls the next decade of enterprise software value.`,
-    stats:[{k:'OpenAI valuation',v:'$157B (Sep 2025)'},{k:'Anthropic valuation',v:'$60B (2025)'},{k:'Cursor valuation',v:'~$9B (2025)'},{k:'Glean valuation',v:'$4.6B (2025)'}],
+    stats:[{k:'OpenAI valuation',v:'$852B (Mar 2026)'},{k:'Anthropic valuation',v:'$380B (Feb 2026)'},{k:'Cursor valuation',v:'~$9B (2025)'},{k:'Glean valuation',v:'$4.6B (2025)'}],
     deals:[{co:'Blackstone+Vista / Smartsheet',t:'$8.4B take-private. PE still buying SaaS at scale.',type:'ma',date:'Jan 2025'},{co:'IBM / Apptio',t:'IT spend management absorb into IBM AI automation portfolio. 4.6B.',type:'ma',date:'Aug 2023'},{co:'Salesforce / Slack',t:'Workflow control point acquisition. 27.7B in 2021.',type:'ma',date:'Jul 2021'}],
     subverts:[
       {name:'Embedded Analytics & Operational Intelligence',desc:'Intelligence embedded directly into operational workflows — not requiring a separate dashboard or tool. The output surfaces where decisions actually happen.',cos:['Hightouch','Census','ThoughtSpot','Amplitude','Mixpanel','Segment','Posthog']},
@@ -668,7 +677,7 @@ const COMPANIES = {
   ]},
   4:{rows:[
     {name:'Embedded Analytics',cos:[{n:'Hightouch',t:'venture',d:'Reverse ETL + data activation'},{n:'Census',t:'venture',d:'Warehouse-native reverse ETL'},{n:'Amplitude',t:'public',d:'NASDAQ: AMPL — product analytics'},{n:'Mixpanel',t:'pe',d:'Event analytics, Series C'},{n:'Posthog',t:'venture',d:'Open-source product analytics'},{n:'Segment',t:'bigtech',d:'Twilio CDP — customer data unification'}]},
-    {name:'AI Agent Platforms',cos:[{n:'OpenAI',t:'venture',d:'$157B — GPT-4o, Operator, API'},{n:'Anthropic',t:'venture',d:'$60B — Claude, Amazon/Google backed'},{n:'Google',t:'bigtech',d:'Gemini — agent platform'},{n:'LangChain',t:'venture',d:'Open-source LLM orchestration'},{n:'LlamaIndex',t:'venture',d:'Data context for LLMs'},{n:'Mistral',t:'venture',d:'EU-based open-source models'},{n:'Cohere',t:'venture',d:'Enterprise LLM API'}]},
+    {name:'AI Agent Platforms',cos:[{n:'OpenAI',t:'venture',d:'$852B — GPT-4o, Operator, API'},{n:'Anthropic',t:'venture',d:'$380B — Claude, Amazon/Google backed'},{n:'Google',t:'bigtech',d:'Gemini — agent platform'},{n:'LangChain',t:'venture',d:'Open-source LLM orchestration'},{n:'LlamaIndex',t:'venture',d:'Data context for LLMs'},{n:'Mistral',t:'venture',d:'EU-based open-source models'},{n:'Cohere',t:'venture',d:'Enterprise LLM API'}]},
     {name:'AI-Native Applications',cos:[{n:'Glean',t:'venture',d:'$4.6B — enterprise AI search'},{n:'Cursor',t:'venture',d:'~$9B — AI code editor'},{n:'Harvey',t:'venture',d:'$3B — legal AI'},{n:'Hippocratic AI',t:'venture',d:'$500M — healthcare AI agents'},{n:'Sierra',t:'venture',d:'$4.5B — customer service AI'},{n:'Perplexity',t:'venture',d:'$9B — AI-native search'},{n:'Scale AI',t:'venture',d:'$14B — AI data and RLHF'}]},
   ]},
   5:{rows:[
@@ -731,6 +740,8 @@ const SIGNALS_ALL = [
   // IPOs
   {date:'Mar 2026',type:'ipo',co:'CoreWeave',title:'CoreWeave prices IPO at $40/share, values company at ~$23B. AI neocloud model validated by public markets. First major AI infrastructure IPO.',layer:[1],amt:'$23B valuation'},
   // Raises
+  {date:'Mar 2026',type:'raise',co:'OpenAI',title:'OpenAI closes $122B funding round at $852B valuation — largest private fundraise in history. Amazon ($50B), NVIDIA and SoftBank ($30B each) anchor the round.',layer:[4],amt:'$852B val.'},
+  {date:'Feb 2026',type:'raise',co:'Anthropic',title:'Anthropic closes $30B Series G at $380B valuation — second-largest private financing round on record. Led by GIC and Coatue, with D.E. Shaw, Founders Fund, ICONIQ.',layer:[4],amt:'$380B val.'},
   {date:'Jan 2026',type:'raise',co:'Databricks',title:'Databricks raises at $134B valuation — highest-valued private software company in history. $10B round, growing revenue 55%+ YoY.',layer:[2,3],amt:'$134B val.'},
   {date:'Dec 2025',type:'raise',co:'Crusoe Energy',title:'Crusoe raises $1.4B Series E at $10B+ valuation. AI-optimized data center model — purpose-built for high-density GPU workloads with stranded energy sources.',layer:[1],amt:'$1.4B raised'},
   {date:'Nov 2025',type:'raise',co:'xAI (Elon Musk)',title:'xAI raises $7.5B equity round at substantial valuation. Grok and Colossus cluster. Signals sustained institutional appetite for large-scale AI platform investment.',layer:[4],amt:'$7.5B raised'},
@@ -752,7 +763,7 @@ const SIG_SECTIONS = {
   1:{name:'Infrastructure & Ingestion',trend:`The physical compute and data movement layer is attracting the largest single deals in history. The $40B Aligned Data Centers transaction (2025), IBM/Confluent $11B (2026), and CoreWeave IPO (2026) define a market where infrastructure is now a primary strategic asset. Hyperscaler capex is running at $260B+ combined annually. Real-time streaming has shifted from niche capability to table-stakes AI infrastructure requirement.`},
   2:{name:'Storage & Database',trend:`The Postgres thesis is the defining structural bet of 2025: both Databricks ($1B/Neon) and Snowflake ($250M/Crunchy Data) acquired Postgres companies within weeks of each other. Databricks' $134B valuation confirms the data platform model (storage + processing + AI) as the dominant architecture. Vector database consolidation is ongoing — standalone vendors are losing ground to established databases adding native vector support.`},
   3:{name:'Processing & Analytics',trend:`Processing and analytics infrastructure is consolidating into fewer, larger platforms. Databricks dominates the data + AI workflow end-to-end. Standalone MLOps (Tecton for $900M) and feature stores are being absorbed. The BI front-end is under pressure from LLM interfaces — conversational data access is displacing traditional dashboards for high-frequency queries.`},
-  4:{name:'Application & Intelligence',trend:`The application layer is generating the largest venture rounds in history. OpenAI at $157B, Anthropic at $60B, xAI at $7.5B raise. AI-native applications (Cursor, Glean, Harvey) are growing faster than any prior software category. The structural question is whether AI agent platforms — not traditional SaaS applications — will capture the long-term value at this layer.`},
+  4:{name:'Application & Intelligence',trend:`The application layer is generating the largest venture rounds in history. OpenAI at $852B (Mar 2026, $122B raise), Anthropic at $380B (Feb 2026, $30B raise), xAI at $7.5B raise. AI-native applications (Cursor, Glean, Harvey) are growing faster than any prior software category. The structural question is whether AI agent platforms — not traditional SaaS applications — will capture the long-term value at this layer.`},
   5:{name:'Governance, Security & Observability',trend:`The largest deals in data infrastructure history are happening at the control layer. Google paid $32B for Wiz. PANW paid $25.6B for CyberArk and $3.35B for Chronosphere in the same year. Cisco paid $29.6B for Splunk. The thesis is clear: security and observability are converging, and hyperscalers and platform security vendors are racing to own this layer before it becomes commoditized.`},
 };
 
@@ -831,8 +842,9 @@ function showCos(layerNum) {
   curLayer = layerNum;
   const data = COMPANIES[layerNum];
   document.getElementById('co-title').textContent = LAYERS[layerNum].name + ' — Companies';
-  // Grid
-  let html = `<div class="gch"><div class="gchs"></div><div class="gchc vc">Venture</div><div class="gchc pe">PE / Private</div><div class="gchc pub">Public</div><div class="gchc bt">Big Tech</div></div>`;
+  // Grid — header in sticky wrapper outside overflow, body rows inside overflow
+  document.getElementById('grid-header-root').innerHTML = `<div class="gch"><div class="gchs"></div><div class="gchc vc">Venture</div><div class="gchc pe">PE / Private</div><div class="gchc pub">Public</div><div class="gchc bt">Big Tech</div></div>`;
+  let html = '';
   data.rows.forEach(row => {
     const bt={venture:[],pe:[],public:[],bigtech:[]};
     row.cos.forEach(co => (bt[co.t]||[]).push(co));
@@ -846,6 +858,10 @@ function showCos(layerNum) {
     </div>`;
   });
   document.getElementById('grid-root').innerHTML = html;
+  // Sync horizontal scroll between sticky header and body
+  const gBodyWrap = document.getElementById('grid-body-wrap');
+  const gHdrWrap = document.getElementById('grid-header-wrap');
+  gBodyWrap.onscroll = function() { gHdrWrap.scrollLeft = this.scrollLeft; };
   buildTimeline(layerNum);
   showPg('co-pg');
   switchV('grid');
@@ -900,8 +916,8 @@ const CO_DATA = {
   Snowflake:{type:'public',sub:'Data Warehouses',raise:'NYSE: SNOW',desc:`Cloud data warehouse that separated compute from storage — key architectural innovation that enables scale-out analytics without over-provisioning. Acquiring Postgres companies (Crunchy Data, Neon) shows the platform is moving toward operational data, not just analytics. Net revenue retention has been declining as market matures.`,team:'Sridhar Ramaswamy (CEO)',backers:['Public market'],notes:`Snowflake and Databricks are on a collision course. Both are building the same end-state platform from opposite starting points.`},
   Databricks:{type:'pe',sub:'Data Lakes & Lakehouses',raise:'$134B valuation (Jan 2026)',desc:`Started as Apache Spark commercial platform; evolved into the lakehouse — a combined storage + processing + ML platform. $134B valuation is the highest for any private software company ever. Revenue growing 55%+ YoY with $4.8B run rate. AI products represent $1B of that. Net revenue retention >140%.`,team:'Ali Ghodsi (CEO, co-founder)',backers:['Andreessen Horowitz','Franklin Templeton','Fidelity','T. Rowe Price'],notes:`The Databricks IPO is the most anticipated software listing since Snowflake. Expected 2026. At $134B private, it will be one of the largest software IPOs in history if it happens at current valuation.`},
   MongoDB:{type:'public',sub:'NoSQL / Document Databases',raise:'NASDAQ: MDB',desc:`Document database (BSON/JSON-style) for flexible application data. Growing pressure from Postgres + pgvector taking document + vector use cases. MongoDB Atlas (cloud-managed) is the primary revenue driver. Stock down 40%+ in 2026 as market prices in AI-era displacement risk.`,team:'Dev Ittycheria (CEO)',backers:['Public market'],notes:`The bear case: Postgres with JSONB support handles most MongoDB workloads, and pgvector takes the AI search use case. The bull case: MongoDB has 10 years of developer tooling and platform depth that doesn't disappear overnight.`},
-  OpenAI:{type:'venture',sub:'AI Agent Platforms',raise:'$157B valuation (Sep 2025)',desc:`Builds and operates GPT-4o, o1, o3 model series. Revenue model: API usage fees + ChatGPT Plus subscriptions. Operator (AI agent product), GPT store, and enterprise API are expansion vectors. $157B valuation implies the market believes OpenAI will capture a substantial share of the enterprise AI platform market.`,team:'Sam Altman (CEO)',backers:['Microsoft','SoftBank','Tiger','Thrive','Khosla'],notes:`The base case for OpenAI's valuation requires it to win at the platform layer — distribution, workflow integration, and enterprise contracts — not just model quality.`},
-  Anthropic:{type:'venture',sub:'AI Agent Platforms',raise:'$60B valuation (2025)',desc:`Builds Claude model series. Constitutional AI and RLHF safety focus differentiates from OpenAI. Amazon invested $4B total; Google invested ~$2B. Claude 3.5 Sonnet is competitive with GPT-4o on most benchmarks. Growing enterprise API adoption.`,team:'Dario Amodei (CEO), Daniela Amodei (President)',backers:['Amazon (~$4B)','Google (~$2B)','Spark Capital','Salesforce'],notes:`Anthropic is the most credible OpenAI competitor. The safety narrative is both genuine and commercially useful — regulated enterprises (finance, healthcare, legal) are preferring it.`},
+  OpenAI:{type:'venture',sub:'AI Agent Platforms',raise:'$852B valuation (Mar 2026)',desc:`Builds and operates GPT-4o, o1, o3 model series. Revenue model: API usage fees + ChatGPT Plus subscriptions (~900M weekly active users). Operator (AI agent product), GPT store, and enterprise API are expansion vectors. Closed a $122B round in March 2026 at $852B valuation — largest private fundraise in history — anchored by Amazon ($50B), NVIDIA and SoftBank ($30B each).`,team:'Sam Altman (CEO)',backers:['Microsoft','Amazon','NVIDIA','SoftBank','a16z'],notes:`The base case for OpenAI's valuation requires it to win at the platform layer — distribution, workflow integration, and enterprise contracts — not just model quality.`},
+  Anthropic:{type:'venture',sub:'AI Agent Platforms',raise:'$380B valuation (Feb 2026)',desc:`Builds Claude model series. Constitutional AI and RLHF safety focus differentiates from OpenAI. Amazon invested $4B total; Google invested ~$2B. Closed $30B Series G in February 2026 at $380B valuation — led by GIC and Coatue. Secondary market valuations reportedly above $800B. Claude 3.5/3.7 series competitive across enterprise benchmarks.`,team:'Dario Amodei (CEO), Daniela Amodei (President)',backers:['Amazon (~$4B)','Google (~$2B)','GIC','Coatue','Founders Fund'],notes:`Anthropic is the most credible OpenAI competitor. The safety narrative is both genuine and commercially useful — regulated enterprises (finance, healthcare, legal) are preferring it.`},
   CoreWeave:{type:'public',sub:'AI Compute / Neoclouds',raise:'IPO Mar 2026 ~$23B valuation',desc:`GPU-dense cloud built exclusively for AI training and inference. Started as a crypto mining company, pivoted to AI cloud in 2019. ~$500M annual revenue. IPO in March 2026 validated the neocloud model — GPU-as-a-Service for AI labs and enterprises. NVIDIA is a strategic investor and customer relationship partner.`,team:'Mike Intrator (CEO)',backers:['NVIDIA','Magnetar Capital','Coatue','Fidelity'],notes:`CoreWeave's IPO was the AI infrastructure canary. It went public but at the lower end of expectations — the market is still figuring out whether neocloud economics are structurally sound at scale.`},
   Confluent:{type:'public',sub:'Streaming / Real-Time',raise:'Acquired by IBM for $11B (Mar 2026)',desc:`Enterprise streaming platform built on Apache Kafka. IBM acquired for $11B in March 2026 — framing real-time streaming as core enterprise AI infrastructure. Confluent's Cloud product was growing ~40% annually pre-acquisition.`,team:'Jay Kreps (CEO, co-founder)',backers:['IBM (acquirer)'],notes:`The IBM acquisition is the clearest single signal that real-time data movement has moved from "niche capability" to "required AI infrastructure layer."`},
   Datadog:{type:'public',sub:'Data Observability',raise:'NASDAQ: DDOG ~$37B market cap',desc:`Observability platform covering infrastructure monitoring, APM, log management, security monitoring, and AI observability. 28,000+ customers. Expanding into security (SIEM, CSPM). PANW's acquisition of Chronosphere signals Datadog's observability territory is being contested from the security side.`,team:'Olivier Pomel (CEO, co-founder)',backers:['Public market'],notes:`Datadog is one of the few pure-play data infrastructure companies with sustained high revenue growth, strong NRR, and a credible multi-product platform story.`},
