@@ -283,6 +283,100 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
 .tpill.reg{color:var(--reg);border:1px solid rgba(251,113,133,.25);}
 .tpill.prod{color:var(--prod);border:1px solid rgba(74,222,128,.25);}
 
+/* ── SEMICONDUCTOR DEEP DIVE ── */
+.semi-hub-inner{max-width:1400px;margin:0 auto;padding:60px 60px 80px;}
+.semi-hero{margin-bottom:52px;padding-bottom:44px;border-bottom:1px solid var(--b1);}
+.semi-hero-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;}
+.semi-hero-title{font-size:clamp(32px,4vw,56px);font-weight:300;letter-spacing:-0.03em;color:#fff;margin-bottom:14px;line-height:1.05;}
+.semi-hero-sub{font-size:14px;color:var(--t2);line-height:1.75;max-width:720px;}
+.semi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.semi-card{display:flex;flex-direction:column;padding:24px;border:1px solid var(--b1);background:var(--s1);cursor:pointer;transition:all .18s;}
+.semi-card:hover{background:var(--s2);border-color:var(--b2);}
+.sc-num{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--t3);margin-bottom:10px;}
+.sc-title{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:7px;letter-spacing:-0.01em;}
+.sc-desc{font-size:11px;color:var(--t3);line-height:1.55;flex:1;}
+.sc-cta{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:14px;}
+/* shared sub-page inner */
+.semi-inner{max-width:1400px;margin:0 auto;padding:60px 60px 80px;}
+.semi-page-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;}
+.semi-page-title{font-size:26px;font-weight:500;letter-spacing:-.02em;margin-bottom:10px;}
+.semi-page-sub{font-size:13px;color:var(--t2);line-height:1.7;max-width:680px;margin-bottom:44px;padding-bottom:36px;border-bottom:1px solid var(--b1);}
+/* HISTORY TIMELINE */
+.hist-tl{position:relative;padding-left:36px;}
+.hist-tl::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:1px;background:var(--b2);}
+.hist-item{position:relative;margin-bottom:3px;}
+.hist-dot{position:absolute;left:-30px;top:17px;width:8px;height:8px;border-radius:50%;border:2px solid var(--b2);background:var(--bg);transition:all .2s;z-index:1;}
+.hist-item.on .hist-dot,.hist-item:hover .hist-dot{border-color:var(--accent);background:var(--accent);}
+.hist-hdr{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--b1);background:var(--s1);cursor:pointer;transition:all .18s;}
+.hist-item:hover .hist-hdr,.hist-item.on .hist-hdr{background:var(--s2);border-color:var(--b2);}
+.hist-yr{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--accent);width:44px;flex-shrink:0;}
+.hist-name{font-size:13px;font-weight:500;color:var(--t1);}
+.hist-era{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-left:auto;flex-shrink:0;}
+.hist-body{display:none;padding:18px 18px 18px 74px;border:1px solid var(--b1);border-top:none;background:var(--s1);}
+.hist-item.on .hist-body{display:block;}
+.hist-body-p{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:16px;}
+.hist-callout{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.hist-call-box{padding:12px 14px;border:1px solid var(--b1);background:var(--s2);}
+.hcb-lbl{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:4px;}
+.hcb-txt{font-size:12px;color:var(--t2);line-height:1.5;}
+/* CHIP TYPES */
+.chips-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:40px;}
+.chip-type-card{border:1px solid var(--b1);background:var(--s1);cursor:pointer;transition:border-color .18s;}
+.chip-type-card:hover{border-color:var(--b2);}
+.chip-type-card.on{border-color:var(--accent);background:var(--s2);}
+.ctc-hdr{display:flex;align-items:center;gap:12px;padding:14px 16px;}
+.ctc-tag{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;flex-shrink:0;}
+.ctc-name{font-size:13px;font-weight:500;color:var(--t1);}
+.ctc-tagline{font-family:var(--mono);font-size:9px;color:var(--t3);margin-left:auto;flex-shrink:0;}
+.chip-type-detail{display:none;padding:18px 18px 20px;border-top:1px solid var(--b1);}
+.chip-type-card.on .chip-type-detail{display:grid;grid-template-columns:1fr 280px;gap:22px;}
+.ctd-body{font-size:13px;color:var(--t2);line-height:1.7;}
+.ctd-block{margin-bottom:14px;}
+.ctd-lbl{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:6px;}
+.ctd-cos{display:flex;flex-wrap:wrap;gap:4px;}
+.ctd-co{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--b1);color:var(--t2);border-radius:2px;}
+.ctd-inv{padding:12px 14px;border:1px solid rgba(79,142,255,.2);background:rgba(79,142,255,.04);}
+.ctd-inv-lbl{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:5px;}
+.ctd-inv-txt{font-size:12px;color:var(--t2);line-height:1.55;}
+/* AI COMPUTE STACK */
+.stack-diagram{margin-bottom:44px;}
+.acs-layer{display:grid;grid-template-columns:80px 1fr 260px;border:1px solid var(--b1);border-bottom:none;cursor:pointer;transition:background .15s;}
+.acs-layer:last-child{border-bottom:1px solid var(--b1);}
+.acs-layer:hover,.acs-layer.on{background:var(--s2);}
+.acs-layer.on{border-color:var(--b2);}
+.acs-num{display:flex;align-items:center;justify-content:center;padding:16px;border-right:1px solid var(--b1);font-family:var(--mono);font-size:18px;font-weight:500;color:var(--t3);}
+.acs-main{padding:16px 20px;border-right:1px solid var(--b1);}
+.acs-layer-name{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:3px;}
+.acs-layer-sub{font-size:11px;color:var(--t3);font-family:var(--mono);}
+.acs-cos{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;}
+.acs-co-pill{font-family:var(--mono);font-size:9px;color:var(--t3);}
+.acs-detail{display:none;padding:14px 20px 16px 100px;border-top:1px solid var(--b1);grid-column:1/-1;font-size:13px;color:var(--t2);line-height:1.65;}
+.acs-layer.on .acs-detail{display:block;}
+/* MARKET MAP */
+.mmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:44px;}
+.mmap-cat{border:1px solid var(--b1);background:var(--s1);padding:18px;}
+.mmap-cat-title{font-size:13px;font-weight:500;margin-bottom:3px;}
+.mmap-cat-sub{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:.06em;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--b1);}
+.mmap-co-row{display:flex;align-items:flex-start;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.03);gap:8px;}
+.mmap-co-row:last-child{border-bottom:none;}
+.mmap-co-name{font-family:var(--mono);font-size:10px;color:var(--t2);flex-shrink:0;}
+.mmap-tags{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;}
+.mmap-tag{font-family:var(--mono);font-size:7px;letter-spacing:.05em;padding:2px 5px;border-radius:2px;text-transform:uppercase;white-space:nowrap;}
+/* INVESTMENT LENS */
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:44px;}
+.inv-section{border:1px solid var(--b1);background:var(--s1);padding:20px;}
+.inv-sec-title{font-size:13px;font-weight:500;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--b1);}
+.inv-item{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.03);}
+.inv-item:last-child{border-bottom:none;}
+.inv-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:7px;}
+.inv-txt{font-size:12px;color:var(--t2);line-height:1.6;}
+.inv-txt strong{color:var(--t1);font-weight:500;}
+/* GLOSSARY */
+.gloss-list{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:44px;}
+.gloss-item{padding:14px 16px;border:1px solid var(--b1);background:var(--s1);}
+.gloss-term{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--accent);margin-bottom:5px;letter-spacing:.04em;}
+.gloss-def{font-size:12px;color:var(--t2);line-height:1.6;}
+
 /* ── RECENT ACTIVITY ── */
 .rec-act{margin-bottom:36px;}
 .rec-row{display:flex;gap:20px;padding:11px 0;border-bottom:1px solid var(--b1);}
@@ -309,7 +403,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
   <div class="nav-r">
     <a class="al" href="https://www.linkedin.com/in/trevor-lorenz/" target="_blank">@TrevorLorenz</a>
     <button class="nl" onclick="showPg('sig-pg')">Signals</button>
-    <button class="nl" onclick="showPg('chip-pg')">Chip Lifecycle</button>
+    <button class="nl" onclick="showPg('semi-pg')">Semiconductor Deep Dive</button>
     <button class="nb" onclick="showPg('home')">Home</button>
   </div>
 </nav>
@@ -421,7 +515,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
 <!-- ████ CHIP PAGE ████ -->
 <div id="chip-pg" class="pg">
   <div class="chip-pg-inner">
-    <button class="bk" onclick="showPg('home')">Back to map</button>
+    <button class="bk" onclick="showPg('semi-pg')">Back to overview</button>
     <div class="chip-intro">
       <div style="font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;">Supply Chain</div>
       <h1 style="font-size:32px;font-weight:300;letter-spacing:-0.03em;margin-bottom:12px;color:#fff;">AI Chip Lifecycle</h1>
@@ -448,6 +542,94 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;background:rgba(
       <div class="sig-type-filters" id="sig-type-filters"></div>
       <div id="sig-feed-root"></div>
     </div>
+  </div>
+</div>
+
+<!-- ████ SEMICONDUCTOR HUB ████ -->
+<div id="semi-pg" class="pg">
+  <div class="semi-hub-inner">
+    <button class="bk" onclick="showPg('home')">Back to map</button>
+    <div class="semi-hero">
+      <div class="semi-hero-eyebrow">Deep Dive · Semiconductors</div>
+      <h1 class="semi-hero-title">Semiconductor Deep Dive</h1>
+      <p class="semi-hero-sub">Semiconductors are the foundation of modern computing and the core infrastructure behind artificial intelligence. This section breaks down the industry from first principles — how chips evolved, how they are designed and manufactured, which chip types matter, and why AI has reshaped the market. Built for a finance and technology audience.</p>
+    </div>
+    <div class="sec-lbl" style="margin-bottom:14px;">Explore the Deep Dive</div>
+    <div class="semi-cards">
+      <div class="semi-card" onclick="showPg('semi-hist-pg')"><div class="sc-num">01</div><div class="sc-title">History of Semiconductors</div><div class="sc-desc">From transistors to AI accelerators — how the industry evolved over seven decades and why it matters for today's AI buildout.</div><div class="sc-cta">Explore →</div></div>
+      <div class="semi-card" onclick="showPg('chip-pg')"><div class="sc-num">02</div><div class="sc-title">Chip Lifecycle & Value Chain</div><div class="sc-desc">How chips move from raw material extraction through design, fabrication, advanced packaging, and into production AI systems.</div><div class="sc-cta">Explore →</div></div>
+      <div class="semi-card" onclick="showPg('semi-chips-pg')"><div class="sc-num">03</div><div class="sc-title">Types of Chips</div><div class="sc-desc">CPUs, GPUs, TPUs, ASICs, FPGAs, NPUs, HBM, networking silicon, DPUs, and analog/power — what each does and why it matters for AI.</div><div class="sc-cta">Explore →</div></div>
+      <div class="semi-card" onclick="showPg('semi-stack-pg')"><div class="sc-num">04</div><div class="sc-title">AI Compute Stack</div><div class="sc-desc">How chips work together inside AI data centers — from physical infrastructure through compute, memory, networking, and software.</div><div class="sc-cta">Explore →</div></div>
+      <div class="semi-card" onclick="showPg('semi-map-pg')"><div class="sc-num">05</div><div class="sc-title">Company & Market Map</div><div class="sc-desc">Who designs, manufactures, equips, and deploys the core components — with investor-relevant tags for each player.</div><div class="sc-cta">Explore →</div></div>
+      <div class="semi-card" onclick="showPg('semi-inv-pg')"><div class="sc-num">06</div><div class="sc-title">Investment Lens</div><div class="sc-desc">What analysts should watch — revenue drivers, margin structure, moats, cyclicality, supply bottlenecks, and key risks.</div><div class="sc-cta">Explore →</div></div>
+      <div class="semi-card" onclick="showPg('semi-gloss-pg')"><div class="sc-num">07</div><div class="sc-title">Glossary</div><div class="sc-desc">Plain-English definitions for CPU, GPU, HBM, EUV, fabless, node, chiplet, inference, training, and more.</div><div class="sc-cta">Explore →</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ████ SEMI: HISTORY ████ -->
+<div id="semi-hist-pg" class="pg">
+  <div class="semi-inner">
+    <button class="bk" onclick="showPg('semi-pg')">Back to overview</button>
+    <div class="semi-page-eyebrow">Semiconductor Deep Dive · 01</div>
+    <div class="semi-page-title">From Transistors to AI Accelerators</div>
+    <p class="semi-page-sub">Seven decades of compounding innovation — from the first transistor to the AI infrastructure supercycle. Click any milestone to expand it.</p>
+    <div class="hist-tl" id="hist-root"></div>
+  </div>
+</div>
+
+<!-- ████ SEMI: CHIP TYPES ████ -->
+<div id="semi-chips-pg" class="pg">
+  <div class="semi-inner">
+    <button class="bk" onclick="showPg('semi-pg')">Back to overview</button>
+    <div class="semi-page-eyebrow">Semiconductor Deep Dive · 03</div>
+    <div class="semi-page-title">Types of Chips</div>
+    <p class="semi-page-sub">The major semiconductor categories — what each does, who makes it, and why it matters for AI infrastructure and investment. Click any chip type to expand.</p>
+    <div class="chips-grid" id="chips-root"></div>
+  </div>
+</div>
+
+<!-- ████ SEMI: AI COMPUTE STACK ████ -->
+<div id="semi-stack-pg" class="pg">
+  <div class="semi-inner">
+    <button class="bk" onclick="showPg('semi-pg')">Back to overview</button>
+    <div class="semi-page-eyebrow">Semiconductor Deep Dive · 04</div>
+    <div class="semi-page-title">How AI Runs: The Compute Stack</div>
+    <p class="semi-page-sub">AI does not run on one chip. It runs on a system. When a user submits a query to an AI model, the response depends on an entire stack of hardware, memory, networking, and software working together. Click any layer to expand.</p>
+    <div class="stack-diagram" id="stack-root-semi"></div>
+  </div>
+</div>
+
+<!-- ████ SEMI: MARKET MAP ████ -->
+<div id="semi-map-pg" class="pg">
+  <div class="semi-inner">
+    <button class="bk" onclick="showPg('semi-pg')">Back to overview</button>
+    <div class="semi-page-eyebrow">Semiconductor Deep Dive · 05</div>
+    <div class="semi-page-title">Semiconductor Market Map</div>
+    <p class="semi-page-sub">Who does what across the semiconductor value chain — organized by role with investor-relevant tags for each company.</p>
+    <div class="mmap-grid" id="mmap-root"></div>
+  </div>
+</div>
+
+<!-- ████ SEMI: INVESTMENT LENS ████ -->
+<div id="semi-inv-pg" class="pg">
+  <div class="semi-inner">
+    <button class="bk" onclick="showPg('semi-pg')">Back to overview</button>
+    <div class="semi-page-eyebrow">Semiconductor Deep Dive · 06</div>
+    <div class="semi-page-title">The Semiconductor Investment Lens</div>
+    <p class="semi-page-sub">What financial analysts should actually pay attention to — revenue drivers, margin structure, competitive moats, cyclicality, supply bottlenecks, and key risks across the value chain.</p>
+    <div class="inv-grid" id="inv-root"></div>
+  </div>
+</div>
+
+<!-- ████ SEMI: GLOSSARY ████ -->
+<div id="semi-gloss-pg" class="pg">
+  <div class="semi-inner">
+    <button class="bk" onclick="showPg('semi-pg')">Back to overview</button>
+    <div class="semi-page-eyebrow">Semiconductor Deep Dive · 07</div>
+    <div class="semi-page-title">Semiconductor Glossary</div>
+    <p class="semi-page-sub">Plain-English definitions for the technical terms that appear throughout this deep dive. Written for a finance and technology audience.</p>
+    <div class="gloss-list" id="gloss-root"></div>
   </div>
 </div>
 
@@ -776,6 +958,93 @@ const SIG_SECTIONS = {
 };
 
 // ══════════════════════════════════════
+// SEMICONDUCTOR DEEP DIVE DATA
+// ══════════════════════════════════════
+const HIST_DATA = [
+  {year:'1947',era:'Foundation',name:'Transistor Invented',what:'Bell Labs scientists Bardeen, Brattain, and Shockley demonstrated the first transistor — a tiny amplifying switch that replaced bulky vacuum tubes. The device fit in the palm of a hand.',why:'Created the physical foundation for all modern computing. Without the transistor, no microchip, no CPU, no GPU, no AI.',cos:['Bell Labs','Texas Instruments','Fairchild Semiconductor'],inv:'Early transistor companies established the model of semiconductor IP — designing physics into durable competitive advantages.',ai:'Every AI accelerator contains billions of transistors. The same principle Bardeen demonstrated in 1947 underlies every NVIDIA H100.'},
+  {year:'1958',era:'Foundation',name:'Integrated Circuit',what:'Jack Kilby at Texas Instruments and Robert Noyce at Fairchild independently invented the integrated circuit — multiple transistors on a single piece of silicon.',why:'Enabled mass production of complex electronics. Reduced size, cost, and power simultaneously and opened the path to miniaturized computing.',cos:['Texas Instruments','Fairchild Semiconductor'],inv:'The IC established the economics of semiconductor scaling — fixed design costs amortized over ever-larger production runs, creating natural monopolies for leading manufacturers.',ai:'AI accelerators are extremely complex ICs containing billions of transistors. The IC is the architectural basis for every chip type that exists.'},
+  {year:'1965',era:'Foundation',name:"Moore's Law",what:"Intel co-founder Gordon Moore observed that the number of transistors on a chip roughly doubled every two years at roughly the same cost. This became the defining principle of the semiconductor industry.",why:'Gave the industry a predictable roadmap. Companies and customers planned investments around expected doubling of compute performance every two years.',cos:['Intel','Fairchild Semiconductor'],inv:"Moore's Law created decades of deflationary compute pricing — a core driver of the digital economy. Its slowdown is now creating new themes around architectural specialization and custom silicon.",ai:"AI exists partly because Moore's Law delivered enough compute density to make deep learning practical at scale. Its slowdown is a key reason why custom AI chips (TPUs, ASICs) matter more now."},
+  {year:'1971',era:'Microprocessor',name:'Intel 4004 — First Microprocessor',what:"Intel's 4004 was the world's first commercially available programmable microprocessor. It integrated a complete CPU on a single chip — 2,300 transistors at 10-micron process.",why:'Created the general-purpose computing model that defined the next 50 years — one chip, programmable by software, usable for almost any computing task.',cos:['Intel'],inv:'Intel captured enormous value through the x86 architecture moat — a design ecosystem that lasted decades. Architecture ownership is a durable competitive advantage.',ai:"The CPU-centric model Intel established wasn't designed for AI's parallel math requirements. This architectural mismatch is exactly why GPUs became so important for AI workloads."},
+  {year:'1987',era:'Manufacturing',name:'TSMC Founded — Fabless Model Emerges',what:"Morris Chang founded TSMC in Taiwan as the world's first dedicated semiconductor foundry — a company that manufactures chips designed by others. This separated chip design from chip manufacturing.",why:'Enabled a wave of fabless companies to focus on architecture and IP without billions in fabrication capex. AMD, NVIDIA, Qualcomm, and Apple all became possible at scale because of TSMC.',cos:['TSMC','Qualcomm','AMD'],inv:'The fabless model created a bifurcated industry: high-margin fabless designers (NVIDIA ~60%+ gross margin) and capital-intensive foundries (TSMC). Radically different risk/return profiles.',ai:"TSMC's manufacturing monopoly at advanced nodes is one of the most important geopolitical and supply-chain facts in AI infrastructure. ~90% of advanced logic chips run through one company in Taiwan."},
+  {year:'1999',era:'GPU Era',name:"NVIDIA GeForce 256 — World's First GPU",what:"NVIDIA introduced the GeForce 256 as the world's first GPU — a dedicated chip for graphics processing that offloaded rendering from the CPU. It could process 10 million polygons per second.",why:'Created a new chip category built around parallel processing. GPUs run thousands of calculations simultaneously rather than a few complex operations sequentially.',cos:['NVIDIA','AMD','Intel'],inv:'NVIDIA was a graphics company in 1999. The GPU category it created became the most valuable AI infrastructure asset 25 years later — illustrating how chip categories can be entirely revalued by unexpected application demand.',ai:'GPUs became the AI training standard because neural network math (matrix multiplication) is naturally parallel — exactly what GPUs were architected for. The same hardware built for gaming became the foundation of the AI economy.'},
+  {year:'2006',era:'GPU Era',name:'NVIDIA CUDA — Software Moat Built',what:"NVIDIA launched CUDA, a parallel computing platform that allowed developers to run general-purpose code on GPUs using standard C. For the first time, researchers could use GPU parallelism without graphics expertise.",why:'Made GPUs accessible to scientists and researchers outside graphics. CUDA unlocked GPU use in physics simulation, finance, and eventually AI/ML research.',cos:['NVIDIA'],inv:"CUDA is NVIDIA's deepest competitive moat. 15+ years of ecosystem investment — libraries, compilers, developer tools, model workflows — makes switching to AMD or alternative hardware genuinely painful.",ai:"CUDA is a primary reason NVIDIA dominates AI training. Switching to AMD MI300X or Google TPUs requires rewriting substantial software built on CUDA's assumptions and tooling."},
+  {year:'2012',era:'AI Era',name:'AlexNet — Deep Learning Inflects',what:"Geoffrey Hinton's team won the ImageNet computer vision competition using a deep neural network trained on NVIDIA GPUs. Error rate was dramatically lower than all prior methods. The result shocked the research community.",why:'Proved that deep learning combined with GPU compute could outperform classical machine learning by a wide margin. Triggered the modern AI investment cycle.',cos:['NVIDIA','Google','University of Toronto'],inv:'AlexNet is the demand inflection point for AI infrastructure. Every subsequent AI company, GPU valuation expansion, and hyperscaler AI buildout traces intellectually back to this 2012 result.',ai:"AlexNet used NVIDIA GPUs as an opportunistic tool. Within a decade, GPU availability became the primary bottleneck for AI research and commercial deployment globally."},
+  {year:'2016',era:'AI Era',name:'Google TPU — Custom AI Silicon Begins',what:"Google announced its first Tensor Processing Unit — a custom chip designed specifically for machine learning. It was built to accelerate Google's own AI workloads and avoid over-reliance on third-party GPUs.",why:"Showed that purpose-built AI chips could be faster and more efficient than general-purpose GPUs for targeted workloads. Initiated the custom silicon arms race.",cos:['Google','Amazon','Microsoft','Meta'],inv:"The hyperscaler custom silicon trend is the most important long-term competitive threat to NVIDIA's data center GPU dominance. Amazon Trainium, Google TPU, Meta MTIA — all represent potential GPU share loss.",ai:"Google's TPU triggered every major cloud provider to invest in custom AI chips. The question is no longer whether NVIDIA GPU share will compress, but how fast and by how much."},
+  {year:'2017',era:'AI Era',name:'Transformer Architecture',what:'"Attention Is All You Need" (Vaswani et al., Google Brain) introduced the Transformer — a new neural network architecture that used attention mechanisms instead of recurrence. It became the basis for all modern LLMs.',why:'Unlocked AI at scale. Transformers train efficiently on massive datasets and improve predictably with more compute. They made GPT, BERT, Claude, and Gemini possible.',cos:['Google Brain','OpenAI','Meta AI'],inv:'Transformers created the model architecture that drove 1000x+ growth in AI compute demand. They are inherently parallelizable — making GPU clusters the natural hardware for training them.',ai:"Every major AI system today is a Transformer or Transformer-derived model. The architecture's compute requirements directly define AI infrastructure demand — and make GPU clusters essential."},
+  {year:'2022',era:'Infrastructure Era',name:'ChatGPT — AI Infrastructure Demand Inflects',what:'OpenAI launched ChatGPT on November 30, 2022. It reached 100 million users in 60 days — the fastest product adoption in history. Enterprise and consumer AI demand exploded overnight.',why:'Converted AI from research curiosity to enterprise necessity. Every hyperscaler pivoted their capex roadmap toward AI infrastructure within weeks of the launch.',cos:['OpenAI','NVIDIA','Microsoft','Google','AWS'],inv:'ChatGPT repriced every AI infrastructure asset. NVIDIA went from ~$300B to $3T+ market cap. GPU supply became a national security issue. Hyperscaler combined capex moved to $260B+ annually.',ai:"ChatGPT validated that AI would be a mass-market product and triggered the capex supercycle. It also made the GPU supply bottleneck — previously an obscure supply chain issue — a headline risk for enterprise AI deployment."},
+  {year:'2024',era:'Infrastructure Era',name:'AI Infrastructure as National Priority',what:'The US, EU, Japan, and other governments declared semiconductor and AI infrastructure a strategic national priority. The CHIPS and Science Act deployed $52B in US subsidies. Export controls tightened on advanced GPUs. TSMC Arizona fab achieved first advanced-node domestic US production.',why:'Governments recognized that AI chip supply chains represent a geopolitical vulnerability — concentrated in Taiwan, dependent on Dutch EUV equipment, and constrained by a handful of specialized companies.',cos:['TSMC','NVIDIA','Intel','Samsung','ASML'],inv:'Geopolitics is now a core semiconductor investment variable. Export controls, reshoring incentives, and alliance-based supply chains create country-specific risk premiums that did not exist five years ago.',ai:"The nationalization of AI chip policy means semiconductor supply chains are now a geopolitical asset class — not just a manufacturing one. Export controls, fab location, and alliance membership directly affect AI infrastructure access."},
+];
+
+const CHIP_TYPES_DATA = [
+  {id:'cpu',tag:'CPU',tagColor:'#60a5fa',name:'Central Processing Unit',tagline:'General-purpose brain',simple:'The CPU handles all general computing tasks — managing the OS, coordinating data flow, running applications, and controlling the overall system. It excels at complex sequential operations and decision-making.',ai:'CPUs orchestrate AI workloads — routing data, managing system state, running inference for simple tasks, and coordinating GPU clusters. They are not the main engine for large model training, but every AI server has multiple CPUs.',inv:'CPU markets are mature. The shift to Arm-based custom CPUs (AWS Graviton, Apple M-series, Amazon Inferentia) reflects hyperscaler desire to control cost, power efficiency, and vertical integration.',cos:['Intel','AMD','Apple','Amazon (Graviton)','ARM Holdings','NVIDIA Grace']},
+  {id:'gpu',tag:'GPU',tagColor:'#34d399',name:'Graphics Processing Unit',tagline:'Parallel compute engine',simple:'GPUs run thousands of calculations simultaneously. Originally designed for rendering graphics, they became the dominant engine for AI training because neural networks require enormous amounts of parallel matrix math — exactly what GPUs were built for.',ai:"The primary chip for training and running large AI models. NVIDIA's H100/B100 series defines the current standard. CUDA software ecosystem creates deep switching costs — rewriting AI code for non-NVIDIA hardware is expensive and risky.",inv:'GPUs are the highest-value AI infrastructure asset. NVIDIA has pricing power, supply constraints, software ecosystem lock-in, and 70%+ gross margins. AMD is the main hardware competitor but lacks CUDA depth.',cos:['NVIDIA','AMD','Intel (Arc)']},
+  {id:'tpu',tag:'TPU',tagColor:'#a78bfa',name:'Tensor Processing Unit',tagline:"Google's custom AI chip",simple:'A TPU is purpose-built for the matrix math used in AI models. Where a GPU is a highly flexible parallel processor, a TPU is a machine optimized specifically for the computational patterns of neural network training and inference.',ai:"Google's TPU v5 systems support large-scale pre-training and high-concurrency inference. Google uses TPUs to run Gemini models internally — reducing NVIDIA GPU dependence and improving cost-per-inference at Google's scale.",inv:"TPUs represent the hyperscaler custom silicon trend. If Amazon Trainium, Google TPU, and Meta MTIA mature into competitive products, NVIDIA's data center GPU TAM compresses. Important risk variable for NVIDIA bulls.",cos:['Google']},
+  {id:'asic',tag:'ASIC',tagColor:'#f97316',name:'Application-Specific Integrated Circuit',tagline:'Custom-built for one job',simple:'An ASIC is a chip designed to do one specific task extremely well. Less flexible than a GPU, but can deliver dramatically better efficiency once the target workload is well-understood and stable.',ai:'Used for repetitive, predictable AI workloads — especially inference. Amazon Trainium and Inferentia are ASICs. Broadcom and Marvell build AI ASICs for hyperscaler customers. Google TPU is effectively an ASIC for transformer math.',inv:'Broadcom and Marvell are major ASIC beneficiaries as hyperscaler custom silicon spend grows. Design-win economics create multi-year revenue visibility. The risk: workload evolution can obsolete ASIC investments.',cos:['Google','Amazon','Broadcom','Marvell','Meta','Microsoft','Apple','Tesla']},
+  {id:'fpga',tag:'FPGA',tagColor:'#22d3ee',name:'Field-Programmable Gate Array',tagline:'Reprogrammable after manufacturing',simple:'An FPGA can be configured and reconfigured after manufacturing. Useful for prototyping, low-latency applications, and specialized workloads that change over time — sitting between general-purpose CPUs and fixed-function ASICs.',ai:'Used in AI prototyping, low-latency edge inference, and telecommunications infrastructure. Less common in large-scale AI training clusters. Microsoft Azure uses FPGAs for certain inference acceleration tasks.',inv:'FPGAs are a more specialized market. AMD/Xilinx and Intel/Altera lead. Less AI growth exposure than GPUs or HBM. More relevant for networking, defense, and telecommunications infrastructure.',cos:['AMD (Xilinx)','Intel (Altera)','Lattice Semiconductor']},
+  {id:'npu',tag:'NPU',tagColor:'#fb7185',name:'Neural Processing Unit',tagline:'On-device AI acceleration',simple:'An NPU accelerates AI tasks locally on a device — phone, laptop, car, or edge sensor — rather than sending requests to the cloud. Every major smartphone and AI PC now includes a dedicated NPU.',ai:'NPUs power on-device AI: real-time image recognition, text summarization, voice processing, and generative features. They are critical for latency-sensitive applications and privacy use cases that cannot send data to the cloud.',inv:'The NPU market is driven by edge AI, AI PCs, smartphones, robotics, and autonomous vehicles. Qualcomm, Apple, and MediaTek are leading vendors. Volume-driven economics, different growth profile than GPU.',cos:['Apple','Qualcomm','MediaTek','Intel','AMD','Google','Samsung']},
+  {id:'hbm',tag:'HBM',tagColor:'#4ade80',name:'High-Bandwidth Memory',tagline:'Fast memory for AI workloads',simple:'HBM is memory stacked directly on or adjacent to the processor die. It transfers data far faster than standard DRAM — which AI models need because they process enormous datasets continuously and stall if data does not arrive quickly enough.',ai:'An NVIDIA H100 has 80GB of HBM3 providing ~3.35 TB/s bandwidth. SK Hynix has a near-monopoly on HBM3E supply for NVIDIA. Memory bandwidth is one of the most persistent AI performance and supply bottlenecks.',inv:'HBM is the most important AI supply bottleneck after GPUs themselves. SK Hynix is the dominant supplier (~50%+ HBM share). Micron is the US-based alternative. Memory is cyclical, but HBM demand is structurally driven by AI capex.',cos:['SK Hynix','Micron','Samsung']},
+  {id:'net',tag:'Networking',tagColor:'#fbbf24',name:'Networking & Interconnect Chips',tagline:'Moving data between GPUs',simple:'Training a large AI model requires thousands of GPUs working in parallel. Networking chips move data between GPUs and servers fast enough that expensive compute time is not wasted waiting for data transfers.',ai:"AI clusters growing from thousands to hundreds of thousands of GPUs make networking a system-level bottleneck. NVIDIA's InfiniBand and NVLink dominate high-performance AI interconnects. Ethernet alternatives from Broadcom and Marvell are growing.",inv:'AI is increasing the strategic value of networking silicon. Broadcom and Marvell supply AI networking chips. NVIDIA controls the highest-performance interconnects. Arista and Cisco benefit from the broader AI data center buildout.',cos:['NVIDIA','Broadcom','Marvell','Cisco','Arista','AMD']},
+  {id:'dpu',tag:'DPU',tagColor:'#c084fc',name:'Data Processing Unit',tagline:'Offloads data center management',simple:'A DPU handles networking, storage, and security tasks in the data center — freeing the CPU from infrastructure management so it can focus on application logic. Essentially a specialized processor for data center operations.',ai:'AI data centers need highly efficient infrastructure. DPUs improve server utilization, reduce CPU overhead, and handle data movement efficiently at the scale required for AI cluster management.',inv:'DPUs are an emerging category relevant to AI data center efficiency. NVIDIA BlueField, Intel IPU, AMD Pensando are the main products. A smaller market than GPUs but growing as AI data center density increases.',cos:['NVIDIA','Intel','AMD','Marvell']},
+  {id:'analog',tag:'Analog / Power',tagColor:'#94a3b8',name:'Analog, Power & RF Chips',tagline:'Real-world signals, power, and sensing',simple:"These chips manage power conversion, radio signals, sensing, and analog-to-digital conversion. They are in every electronic device and are critical for managing the enormous power consumption of AI data centers.",ai:"AI data centers consume enormous power — a single AI server rack uses 100kW+. Efficient power management chips are essential for reducing energy costs and enabling higher compute density at scale.",inv:'Less hyped than GPUs, but essential and defensive. Texas Instruments, Analog Devices, Monolithic Power Systems, and Infineon serve automotive, industrial, and data center markets with relatively stable demand.',cos:['Texas Instruments','Analog Devices','Infineon','Monolithic Power Systems','NXP','STMicroelectronics']},
+];
+
+const ACS_DATA = [
+  {num:'07',name:'Application Layer',sub:'User-facing AI products',cos:['OpenAI','Anthropic','Google','Microsoft','Glean','Cursor','Harvey'],detail:'Chatbots, coding assistants, enterprise search, content generation, robotics, and autonomous systems. This is where AI creates direct user and business value. The quality of all layers below determines what applications are possible — and at what cost and latency.'},
+  {num:'06',name:'Model Layer',sub:'Foundation models & weights',cos:['GPT (OpenAI)','Gemini (Google)','Llama (Meta)','Claude (Anthropic)','Mistral'],detail:'Large language models, vision models, recommender systems, and multimodal models. The model is trained on the compute stack below and deployed for inference. Model size and architecture complexity drive compute requirements throughout the stack. Larger models require more memory, more compute, and more networking bandwidth.'},
+  {num:'05',name:'Software Layer',sub:'CUDA, frameworks, compilers',cos:['NVIDIA (CUDA)','Google (JAX)','Meta (PyTorch)','Hugging Face'],detail:"CUDA, PyTorch, TensorFlow, JAX, and model compilers bridge hardware capabilities and model code. This layer determines how efficiently the compute layer is utilized — a poorly optimized software stack can waste 50%+ of available GPU performance. NVIDIA's CUDA ecosystem is a 15-year software moat that is harder to replicate than the hardware itself."},
+  {num:'04',name:'Compute Layer',sub:'GPUs, TPUs, ASICs, CPUs',cos:['NVIDIA','AMD','Google (TPU)','Amazon (Trainium)','Intel'],detail:'The primary processing layer for AI training and inference. NVIDIA H100/B100 GPUs are the current standard for training. Custom ASICs (Google TPU, Amazon Trainium) handle a growing share of inference. CPUs orchestrate and coordinate workloads. This layer receives the most investment and media attention — but its value depends entirely on the memory and networking layers below.'},
+  {num:'03',name:'Memory Layer',sub:'HBM, DRAM, SRAM, NVMe',cos:['SK Hynix','Micron','Samsung'],detail:'AI processors stall without fast data access. HBM (High-Bandwidth Memory) is mounted directly on or adjacent to the GPU die, providing TB/s of bandwidth. DRAM serves as system memory. SRAM is the fastest on-chip cache. Memory bandwidth is one of the most persistent AI performance bottlenecks — and one of the most important supply constraints.'},
+  {num:'02',name:'Networking Layer',sub:'InfiniBand, Ethernet, NVLink',cos:['NVIDIA (IB/NVLink)','Broadcom','Marvell','Arista','Cisco'],detail:"Multi-thousand GPU clusters require high-bandwidth, low-latency interconnects. NVIDIA InfiniBand and NVLink dominate AI cluster networking. Ethernet alternatives are growing. Optical interconnects are becoming important as rack-to-rack distances increase. Slow networking means expensive GPUs sit idle — making network engineering a critical part of AI infrastructure design."},
+  {num:'01',name:'Physical Infrastructure',sub:'Servers, power, cooling, facilities',cos:['Supermicro','Dell','HPE','Equinix','Digital Realty'],detail:'The foundation layer. AI racks consume 100kW+ versus 5–15kW for traditional CPU racks. Power availability is now a primary constraint on AI cluster deployment — not GPU supply alone. NVIDIA DGX servers, Supermicro AI servers, and hyperscaler custom designs all sit here. Data center construction timelines of 3–5 years mean physical buildout cannot keep pace with compute demand.'},
+];
+
+const MMAP_DATA = [
+  {cat:'Design / Fabless',sub:'Architecture & IP ownership',color:'#60a5fa',cos:[{n:'NVIDIA',tags:['AI beneficiary','Software moat','Bottleneck supplier']},{n:'AMD',tags:['AI beneficiary','GPU competition']},{n:'Qualcomm',tags:['Mobile AI','Edge compute']},{n:'Broadcom',tags:['ASIC beneficiary','Networking']},{n:'Marvell',tags:['ASIC beneficiary','Networking']},{n:'MediaTek',tags:['Mobile','Emerging AI']},{n:'Apple',tags:['Vertical integration','Edge AI']},{n:'Amazon',tags:['Custom silicon','Hyperscaler']},{n:'Google',tags:['Custom silicon','Hyperscaler']}]},
+  {cat:'Foundries',sub:'Semiconductor manufacturing',color:'#a78bfa',cos:[{n:'TSMC',tags:['Bottleneck supplier','Geopolitical risk','Capital-intensive']},{n:'Samsung Foundry',tags:['Korea risk','DRAM + logic']},{n:'Intel Foundry',tags:['Reshoring bet','Capital-intensive']}]},
+  {cat:'Equipment',sub:'Tools to make chips',color:'#34d399',cos:[{n:'ASML',tags:['EUV monopoly','Geopolitical risk']},{n:'Applied Materials',tags:['Deposition & etch','Cyclical']},{n:'Lam Research',tags:['Etch & deposition','Cyclical']},{n:'KLA',tags:['Inspection','Cyclical']},{n:'Tokyo Electron',tags:['Japan-based','Cyclical']}]},
+  {cat:'EDA & IP',sub:'Design tools and architecture IP',color:'#22d3ee',cos:[{n:'Synopsys',tags:['Software moat','Design tools']},{n:'Cadence',tags:['Software moat','Simulation']},{n:'Siemens EDA',tags:['Verification','PCB design']},{n:'ARM Holdings',tags:['ISA licensing','Mobile standard']}]},
+  {cat:'Memory',sub:'DRAM, NAND, HBM',color:'#4ade80',cos:[{n:'SK Hynix',tags:['HBM leader','Korea risk','Cyclical']},{n:'Micron',tags:['US HBM','Cyclical','Memory exposure']},{n:'Samsung',tags:['DRAM + NAND','Korea risk','Vertically integrated']}]},
+  {cat:'Advanced Packaging',sub:'Assembly & system integration',color:'#f97316',cos:[{n:'TSMC (CoWoS)',tags:['AI packaging leader','Bottleneck']},{n:'ASE Technology',tags:['Largest OSAT','Taiwan risk']},{n:'Amkor',tags:['US-listed OSAT']},{n:'JCET',tags:['China-based']}]},
+  {cat:'Cloud / Buyers',sub:'Deploy and consume at scale',color:'#fb7185',cos:[{n:'Amazon Web Services',tags:['Largest buyer','Custom silicon']},{n:'Microsoft Azure',tags:['OpenAI partner','Capex heavy']},{n:'Google Cloud',tags:['TPU + GPU','AI-native']},{n:'Meta',tags:['Custom ASIC','Training scale']},{n:'CoreWeave',tags:['Neocloud','GPU-as-a-service']}]},
+];
+
+const INV_LENS_DATA = [
+  {title:'Revenue Drivers',items:[{t:'<strong>AI infrastructure capex</strong> — hyperscaler combined spend of $260B+ annually is the primary growth driver for GPUs, HBM, advanced packaging, and networking silicon.'},{t:'<strong>Cloud capex cycles</strong> — AWS, Azure, GCP, and Meta account for the majority of advanced semiconductor purchases. Tracking their earnings calls is essential for near-term demand signals.'},{t:'<strong>PC and smartphone refresh</strong> — large volume, moderate AI content, more cyclical. Core demand driver for Intel, AMD, Qualcomm, and memory vendors.'},{t:'<strong>Automotive semiconductor content</strong> — rising with EV adoption and ADAS. Long design cycles (3–5 years) create sticky multi-year revenue streams.'},{t:'<strong>Industrial automation</strong> — edge AI, robotics, and smart manufacturing drive demand for analog, power, and edge compute chips. Less volatile than consumer.'}]},
+  {title:'Margin Structure',items:[{t:'<strong>Fabless design (NVIDIA, AMD, Qualcomm)</strong> — highest gross margins (50–70%+). Own architecture and software ecosystem. Manufacturing costs borne entirely by foundry partners.'},{t:'<strong>EDA / IP (Synopsys, Cadence, ARM)</strong> — software and licensing model. Very high margins (60–80%+). Recurring revenue. Mission-critical tools with high switching costs.'},{t:'<strong>Foundries (TSMC)</strong> — high capex, moderate-to-strong margins once fabs are at scale. Long amortization cycles on $20B+ fabs create earnings lumpiness.'},{t:'<strong>Equipment (ASML, Applied Materials)</strong> — strong margins on mission-critical tools. Revenue tied to fab construction decisions with 6–18 month lag from order to shipment.'},{t:'<strong>Memory (SK Hynix, Micron)</strong> — highly cyclical margins. HBM is a premium product with meaningfully stronger economics than commodity DRAM or NAND.'}]},
+  {title:'Cyclicality',items:[{t:'<strong>Memory is the most cyclical</strong> — DRAM and NAND pricing swings dramatically with supply/demand. HBM supply is more constrained and structural.'},{t:'<strong>Equipment is lagged cyclical</strong> — follows fab construction decisions, typically 6–18 months from order to shipment. Revenue peaks after the spending decision, not at announcement.'},{t:'<strong>GPU demand is currently AI-capex driven</strong> — less classic chip cycle exposure. The primary risk is a hyperscaler AI capex correction or ROI disappointment.'},{t:'<strong>EDA is the most stable</strong> — software subscription revenue, high switching costs, recurring. Less correlated with production volume cycles.'},{t:'<strong>Consumer chips (PC, mobile) are classic cycle exposed</strong> — inventory corrections, upgrade supercycles, and carrier capex decisions all drive volatility.'}]},
+  {title:'Competitive Moats',items:[{t:'<strong>Software ecosystem (NVIDIA CUDA)</strong> — 15+ years of developer platform investment. Switching cost is not chip price but rebuilding workflows, libraries, and institutional knowledge.'},{t:'<strong>Manufacturing process leadership (TSMC)</strong> — decades of yield optimization that cannot be replicated regardless of capital investment. The learning curve is the moat.'},{t:'<strong>EUV monopoly (ASML)</strong> — the only company that can produce the machines required for the most advanced logic chips. Decades of optical and precision engineering in every unit.'},{t:'<strong>HBM supply positioning (SK Hynix)</strong> — near-monopoly on HBM3E for NVIDIA. Strategic supply partner locked in for multiple product generations.'},{t:'<strong>Architecture IP (ARM)</strong> — ISA licensing means every chip design using the ARM instruction set pays recurring royalties. Every smartphone and a growing share of data center chips.'},{t:'<strong>ASIC design wins (Broadcom, Marvell)</strong> — custom chip design wins create 3–5 year revenue visibility with hyperscaler customers building proprietary silicon.'}]},
+  {title:'Supply Bottlenecks',items:[{t:'<strong>GPU availability</strong> — NVIDIA H100/B100 lead times remain extended. Hyperscalers receive priority allocation. AI startups and enterprises face structural supply constraints.'},{t:'<strong>HBM supply</strong> — SK Hynix produces the majority of HBM3E. Capacity expansion takes 18–24 months minimum. Supply will lag demand through at least 2026.'},{t:'<strong>Advanced packaging (CoWoS)</strong> — TSMC CoWoS capacity is required for H100/H200 assembly. The bottleneck is often the packaging step, not the GPU die itself.'},{t:'<strong>Power and cooling</strong> — AI racks at 100kW+ require data center redesign. Available power is increasingly the binding constraint on new AI cluster deployments.'},{t:'<strong>Data center construction</strong> — AI data centers require 3–5 years to permit, build, and commission. Physical buildout cannot keep pace with compute demand at current growth rates.'}]},
+  {title:'Key Risks',items:[{t:'<strong>Export controls</strong> — BIS restrictions limit advanced chip exports to many countries. Reduces NVIDIA addressable market and introduces persistent regulatory uncertainty for capital-intensive investments.'},{t:'<strong>Taiwan concentration</strong> — TSMC produces ~90% of advanced logic chips. A Taiwan conflict, earthquake, or political disruption would be a catastrophic supply shock with no near-term substitute.'},{t:'<strong>Capex overbuild</strong> — if AI hyperscaler demand does not convert to monetizable revenue, a capex correction could hit GPU and equipment vendors harder than current consensus expects.'},{t:'<strong>Custom silicon disintermediation</strong> — if Amazon Trainium, Google TPU, and Meta MTIA mature into competitive products, NVIDIA data center GPU share could compress meaningfully.'},{t:'<strong>Memory pricing cycles</strong> — despite HBM premium economics, broad memory market corrections still affect SK Hynix, Micron, and Samsung consolidated valuations.'},{t:'<strong>Regulation and national security</strong> — increasing government intervention in chip supply chains, export licenses, and domestic production mandates create compliance costs and operational uncertainty.'}]},
+];
+
+const GLOSS_DATA = [
+  {term:'CPU',def:"Central Processing Unit. The general-purpose processor in computers. Handles sequential tasks, OS management, and application coordination. Strong at complex single-threaded operations but limited parallelism compared to a GPU."},
+  {term:'GPU',def:"Graphics Processing Unit. Originally designed for rendering graphics; now the dominant chip for AI training. Can run thousands of computations in parallel, making it ideal for the matrix math at the core of neural networks."},
+  {term:'TPU',def:"Tensor Processing Unit. Google's custom AI chip, designed specifically for the matrix multiplication used in machine learning. More efficient than GPUs for targeted AI workloads at Google's scale."},
+  {term:'ASIC',def:"Application-Specific Integrated Circuit. A chip designed for a single purpose. Less flexible than a GPU but can deliver dramatically better performance-per-watt once the target workload is stable and well-defined."},
+  {term:'FPGA',def:"Field-Programmable Gate Array. A reconfigurable chip that can be reprogrammed after manufacturing. Used for prototyping, low-latency applications, and specialized workloads that change over time."},
+  {term:'NPU',def:"Neural Processing Unit. An AI accelerator designed for on-device inference — in smartphones, laptops, and edge systems. Enables AI locally without requiring cloud connectivity."},
+  {term:'HBM',def:"High-Bandwidth Memory. Memory stacked directly on or adjacent to the processor die, providing very high data transfer rates (1–3+ TB/s). Essential for feeding AI processors fast enough to prevent compute stalls."},
+  {term:'DRAM',def:"Dynamic Random Access Memory. The main system memory in servers and PCs. Slower than HBM but much cheaper per gigabyte. AI servers require large amounts of DRAM alongside HBM for system-level memory management."},
+  {term:'SRAM',def:"Static Random Access Memory. The fastest type of memory — used as on-chip cache inside CPUs and GPUs. Very expensive per bit. Limited to small capacities due to cost, used for the most frequently accessed data."},
+  {term:'NAND',def:"A type of non-volatile flash storage. Used in SSDs, phones, and enterprise storage arrays. Slower than DRAM but retains data without power. Relevant for AI model checkpointing and large-scale training data storage."},
+  {term:'EDA',def:"Electronic Design Automation. Software tools used to design and verify semiconductor chips. Synopsys and Cadence dominate the market. Without EDA tools, designing a modern chip with billions of transistors is essentially impossible."},
+  {term:'Foundry',def:"A semiconductor fabrication facility that manufactures chips designed by other companies. TSMC is the world's leading foundry — manufacturing chips for NVIDIA, AMD, Apple, Google, and most fabless chip companies."},
+  {term:'Fabless',def:"A semiconductor company that designs chips but does not own manufacturing facilities. NVIDIA, AMD, Qualcomm, and Apple are all fabless — they outsource fabrication to TSMC or Samsung, enabling higher margins and capital efficiency."},
+  {term:'Wafer',def:"A thin, flat disc of silicon on which integrated circuits are printed. A single 300mm wafer yields hundreds to thousands of individual chips (dies). Wafer yield — what percentage of dies are usable — is a key manufacturing efficiency metric."},
+  {term:'Node',def:"A semiconductor process generation, loosely related to transistor size (e.g., 5nm, 3nm, 2nm). Smaller nodes pack more transistors per area, improving performance and power efficiency. Advancing to smaller nodes now takes more time and capital than it did historically."},
+  {term:'Lithography',def:"The process of printing circuit patterns onto silicon wafers using light. The most critical and expensive manufacturing step. ASML's EUV machines use extreme ultraviolet light to print features smaller than a virus."},
+  {term:'EUV',def:"Extreme Ultraviolet Lithography. Uses very-short-wavelength light to print transistors at advanced nodes (7nm and below). ASML is the sole manufacturer of EUV systems — making it the single most critical equipment bottleneck in semiconductor manufacturing."},
+  {term:'Advanced Packaging',def:"Assembling multiple chips, memory stacks, and interconnects into a single functional package. TSMC's CoWoS packaging puts HBM directly adjacent to the GPU die — maximizing bandwidth and enabling the performance of chips like the H100."},
+  {term:'Chiplet',def:"A modular chip design approach where a processor is assembled from multiple smaller dies (chiplets) rather than one large monolithic chip. Improves yield, reduces cost per die, and enables heterogeneous integration of different chip types."},
+  {term:'Interconnect',def:"The wiring or connections between chips — within a package, between chips on a board, or between servers in a cluster. AI performance depends critically on interconnect bandwidth. NVIDIA NVLink (within servers) and InfiniBand (between servers) are the leading AI interconnects."},
+  {term:'Inference',def:"Running a trained AI model to generate outputs (e.g., answering a user question). Happens at enormous scale in production. HBM bandwidth and energy efficiency matter more than raw training throughput for inference economics."},
+  {term:'Training',def:"Teaching an AI model by processing massive datasets and adjusting billions of parameters through backpropagation. Extremely compute-intensive — requires large GPU or TPU clusters running for weeks or months. The main driver of GPU cluster demand."},
+  {term:'CoWoS',def:"Chip-on-Wafer-on-Substrate. TSMC's advanced packaging technology that integrates AI compute dies and HBM memory stacks into a single high-performance package. Required for NVIDIA H100/H200 and a persistent production bottleneck."},
+  {term:'NVLink',def:"NVIDIA's high-speed chip-to-chip interconnect. Connects multiple GPUs within a server with much higher bandwidth than standard PCIe. Essential for large AI training runs that span multiple GPUs inside a single DGX system."},
+];
+
+// ══════════════════════════════════════
 // STATE
 // ══════════════════════════════════════
 let curPg = 'home', curLayer = null, coPanel = false, selChipStage = null, curSigLayer = 'all', curSigType = 'all';
@@ -1075,6 +1344,106 @@ function setSigType(type, btn) {
 }
 
 // ══════════════════════════════════════
+// SEMICONDUCTOR DEEP DIVE — RENDER
+// ══════════════════════════════════════
+function toggleHist(i) {
+  document.querySelectorAll('.hist-item').forEach((el,idx) => {
+    if(idx===i) el.classList.toggle('on'); else el.classList.remove('on');
+  });
+}
+function toggleChipType(i) {
+  document.querySelectorAll('.chip-type-card').forEach((el,idx) => {
+    if(idx===i) el.classList.toggle('on'); else el.classList.remove('on');
+  });
+}
+function toggleAcsLayer(i) {
+  document.querySelectorAll('.acs-layer').forEach((el,idx) => {
+    if(idx===i) el.classList.toggle('on'); else el.classList.remove('on');
+  });
+}
+
+function buildSemiHist() {
+  document.getElementById('hist-root').innerHTML = HIST_DATA.map((h,i) => `
+    <div class="hist-item" id="hi-${i}">
+      <div class="hist-dot"></div>
+      <div class="hist-hdr" onclick="toggleHist(${i})">
+        <span class="hist-yr">${h.year}</span>
+        <span class="hist-name">${h.name}</span>
+        <span class="hist-era">${h.era}</span>
+      </div>
+      <div class="hist-body">
+        <div class="hist-body-p">${h.what}</div>
+        <div class="hist-callout">
+          <div class="hist-call-box"><div class="hcb-lbl">Why it mattered</div><div class="hcb-txt">${h.why}</div></div>
+          <div class="hist-call-box"><div class="hcb-lbl">AI connection</div><div class="hcb-txt">${h.ai}</div></div>
+          <div class="hist-call-box"><div class="hcb-lbl">Key companies</div><div class="hcb-txt">${h.cos.join(' · ')}</div></div>
+          <div class="hist-call-box"><div class="hcb-lbl">Investor takeaway</div><div class="hcb-txt">${h.inv}</div></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function buildSemiChips() {
+  document.getElementById('chips-root').innerHTML = CHIP_TYPES_DATA.map((c,i) => `
+    <div class="chip-type-card" id="ctc-${i}" onclick="toggleChipType(${i})">
+      <div class="ctc-hdr">
+        <span class="ctc-tag" style="background:${c.tagColor}22;color:${c.tagColor};border:1px solid ${c.tagColor}44">${c.tag}</span>
+        <span class="ctc-name">${c.name}</span>
+        <span class="ctc-tagline">${c.tagline}</span>
+      </div>
+      <div class="chip-type-detail">
+        <div class="ctd-body">
+          <div class="ctd-block"><div class="ctd-lbl">What it does</div><div style="font-size:13px;color:var(--t2);line-height:1.7;">${c.simple}</div></div>
+          <div class="ctd-block"><div class="ctd-lbl">Why it matters for AI</div><div style="font-size:13px;color:var(--t2);line-height:1.7;">${c.ai}</div></div>
+        </div>
+        <div>
+          <div class="ctd-block"><div class="ctd-lbl">Key companies</div><div class="ctd-cos">${c.cos.map(co=>`<span class="ctd-co">${co}</span>`).join('')}</div></div>
+          <div class="ctd-inv"><div class="ctd-inv-lbl">Investor lens</div><div class="ctd-inv-txt">${c.inv}</div></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function buildSemiStack() {
+  document.getElementById('stack-root-semi').innerHTML = ACS_DATA.map((l,i) => `
+    <div class="acs-layer" onclick="toggleAcsLayer(${i})">
+      <div class="acs-num">${l.num}</div>
+      <div class="acs-main"><div class="acs-layer-name">${l.name}</div><div class="acs-layer-sub">${l.sub}</div></div>
+      <div class="acs-cos">${l.cos.slice(0,4).map(c=>`<div class="acs-co-pill">${c}</div>`).join('')}${l.cos.length>4?`<div class="acs-co-pill" style="color:var(--t4)">+${l.cos.length-4} more</div>`:''}</div>
+      <div class="acs-detail">${l.detail}</div>
+    </div>`).join('');
+}
+
+function buildSemiMap() {
+  const tagColors = {'AI beneficiary':'#34d399','Software moat':'#a78bfa','Bottleneck supplier':'#fb7185','Geopolitical risk':'#f97316','Capital-intensive':'#60a5fa','Cyclical':'#888','EUV monopoly':'#22d3ee','HBM leader':'#4ade80','Custom silicon':'#fbbf24','Hyperscaler':'#60a5fa','Neocloud':'#34d399','ISA licensing':'#a78bfa','Mobile AI':'#34d399','Edge compute':'#22d3ee','ASIC beneficiary':'#f97316','Networking':'#fbbf24','Mobile':'#888','Vertical integration':'#a78bfa','Korea risk':'#fb7185','Taiwan risk':'#fb7185','GPU competition':'#34d399','Reshoring bet':'#60a5fa','Deposition & etch':'#888','Etch & deposition':'#888','Inspection':'#888','PCB design':'#888','Verification':'#888','Design tools':'#a78bfa','Simulation':'#a78bfa','Memory exposure':'#4ade80','Vertically integrated':'#60a5fa','US HBM':'#22d3ee','DRAM + NAND':'#888','Largest buyer':'#f97316','OpenAI partner':'#a78bfa','Training scale':'#34d399','GPU-as-a-service':'#22d3ee','AI-native':'#60a5fa','Largest OSAT':'#fbbf24','US-listed OSAT':'#888','China-based':'#888','DRAM + logic':'#888','Japan-based':'#888'};
+  document.getElementById('mmap-root').innerHTML = MMAP_DATA.map(cat => `
+    <div class="mmap-cat">
+      <div class="mmap-cat-title" style="color:${cat.color}">${cat.cat}</div>
+      <div class="mmap-cat-sub">${cat.sub}</div>
+      ${cat.cos.map(co => `<div class="mmap-co-row">
+        <span class="mmap-co-name">${co.n}</span>
+        <div class="mmap-tags">${co.tags.map(t=>`<span class="mmap-tag" style="background:${(tagColors[t]||'#888')}18;color:${tagColors[t]||'#888'};border:1px solid ${(tagColors[t]||'#888')}33">${t}</span>`).join('')}</div>
+      </div>`).join('')}
+    </div>`).join('');
+}
+
+function buildSemiInv() {
+  document.getElementById('inv-root').innerHTML = INV_LENS_DATA.map(sec => `
+    <div class="inv-section">
+      <div class="inv-sec-title">${sec.title}</div>
+      ${sec.items.map(it=>`<div class="inv-item"><div class="inv-dot"></div><div class="inv-txt">${it.t}</div></div>`).join('')}
+    </div>`).join('');
+}
+
+function buildSemiGloss() {
+  document.getElementById('gloss-root').innerHTML = GLOSS_DATA.map(g => `
+    <div class="gloss-item">
+      <div class="gloss-term">${g.term}</div>
+      <div class="gloss-def">${g.def}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════
 // INIT
 // ══════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
@@ -1082,7 +1451,12 @@ document.addEventListener('DOMContentLoaded', () => {
   buildChipDiagram();
   buildSigTabs();
   renderSigFeed();
-  // Clicking home always rebuilds signal tabs in case layer was changed
+  buildSemiHist();
+  buildSemiChips();
+  buildSemiStack();
+  buildSemiMap();
+  buildSemiInv();
+  buildSemiGloss();
   document.getElementById('home').addEventListener('click', ()=>{}, {passive:true});
 });
 </script>
